@@ -1,0 +1,340 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.28) 74%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.2) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.content {
+  position: relative;
+  width: min(1320px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  --cat-left-size: min(38vw, 510px);
+  --cat-right-size: min(33vw, 430px);
+}
+
+.centerStack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 4.3vh, 52px);
+  z-index: 5;
+}
+
+.paperButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efefef;
+  color: #181818;
+  border-radius: 24px;
+  border: 4px solid #171717;
+  box-shadow:
+    0 7px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", cursive;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  user-select: none;
+}
+
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  border: 2px solid rgba(30, 30, 30, 0.7);
+  transform: translate(3px, 2px) rotate(-0.9deg);
+  pointer-events: none;
+}
+
+.brandButton {
+  width: min(84vw, 448px);
+  min-height: clamp(96px, 15vh, 146px);
+  font-size: clamp(52px, 5.7vw, 76px);
+}
+
+.actionButton {
+  width: min(62vw, 320px);
+  min-height: clamp(82px, 12vh, 116px);
+  font-size: clamp(48px, 5.2vw, 70px);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.actionButton:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+}
+
+.actionButton:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 4px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+}
+
+.catCard {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.catCard::before,
+.catCard::after {
+  content: "";
+  position: absolute;
+  background: #000;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.catCard::before {
+  top: -1%;
+  left: -1%;
+  width: 36%;
+  height: 18%;
+  border-bottom-right-radius: 20px;
+}
+
+.catCard::after {
+  right: -1%;
+  bottom: -1%;
+  width: 40%;
+  height: 18%;
+  border-top-left-radius: 24px;
+}
+
+.catVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: contrast(1.2) brightness(1.2);
+}
+
+.catTopLeft {
+  top: -1.5%;
+  left: -2.5%;
+  width: var(--cat-left-size);
+}
+
+.catTopRight {
+  top: 1%;
+  right: 1%;
+  width: var(--cat-right-size);
+}
+
+.catBottomLeft {
+  bottom: -1.5%;
+  left: -2.5%;
+  width: var(--cat-left-size);
+}
+
+.catBottomRight {
+  right: 1%;
+  bottom: -2%;
+  width: calc(var(--cat-right-size) * 0.84);
+}
+
+.catTopRight::before,
+.catBottomRight::before {
+  width: 25%;
+  height: 12%;
+}
+
+.catTopRight::after,
+.catBottomRight::after {
+  width: 28%;
+  height: 12%;
+}
+
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(32px, 2.8vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 2px #fff;
+  animation: note-float 3.6s ease-in-out infinite;
+}
+
+.noteOne {
+  top: 2%;
+  right: 2%;
+}
+
+.noteTwo {
+  top: 8%;
+  right: 9%;
+  animation-delay: -0.9s;
+}
+
+.noteThree {
+  top: 15%;
+  right: 1%;
+  animation-delay: -1.8s;
+}
+
+.noteFour {
+  top: 32%;
+  right: 1.5%;
+  animation-delay: -0.4s;
+}
+
+.noteFive {
+  top: 46%;
+  right: 6%;
+  animation-delay: -2.1s;
+}
+
+.noteSix {
+  top: 58%;
+  right: 1.2%;
+  animation-delay: -1.2s;
+}
+
+.noteSeven {
+  top: 73%;
+  right: 2%;
+  animation-delay: -2.8s;
+}
+
+.navRail {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: min(2.6vw, 18px);
+  z-index: 6;
+}
+
+.navDot {
+  width: clamp(64px, 12vw, 118px);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes note-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content {
+    --cat-left-size: min(48vw, 440px);
+    --cat-right-size: min(40vw, 352px);
+  }
+
+  .centerStack {
+    top: 49%;
+    gap: clamp(20px, 4.8vh, 44px);
+  }
+
+  .catTopLeft {
+    top: -0.5%;
+    left: -5%;
+  }
+
+  .catTopRight {
+    top: 0%;
+    right: 0;
+  }
+
+  .catBottomLeft {
+    bottom: 1%;
+    left: -5%;
+  }
+
+  .catBottomRight {
+    right: 0;
+    bottom: 3%;
+    width: calc(var(--cat-right-size) * 0.84);
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    --cat-left-size: min(52vw, 378px);
+    --cat-right-size: min(44vw, 312px);
+  }
+
+  .centerStack {
+    top: 47%;
+  }
+
+  .brandButton {
+    font-size: clamp(46px, 9.2vw, 64px);
+    min-height: clamp(88px, 13.5vh, 120px);
+  }
+
+  .actionButton {
+    width: min(54vw, 288px);
+    font-size: clamp(42px, 10.4vw, 62px);
+    min-height: clamp(78px, 11.2vh, 106px);
+  }
+
+  .catTopLeft {
+    top: 0.3%;
+    left: -7%;
+  }
+
+  .catTopRight {
+    top: 4.2%;
+    right: -0.5%;
+  }
+
+  .catBottomLeft {
+    left: -8%;
+    bottom: 6.8%;
+  }
+
+  .catBottomRight {
+    right: -0.6%;
+    bottom: 7.6%;
+    width: calc(var(--cat-right-size) * 0.82);
+  }
+
+  .note {
+    font-size: clamp(24px, 8vw, 44px);
+  }
+
+  .navRail {
+    bottom: 1.6%;
+  }
+}

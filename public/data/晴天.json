@@ -1,0 +1,485 @@
+{
+  "songName": "晴天",
+  "singer": "周杰伦",
+  "bpm": 68.5,
+  "difficultyLevel": "中级",
+  "hasChordScore": true,
+  "hasDrumScore": true,
+  "drumScoreSource": "https://www.songsterr.com/a/wsa/drum-tab-s398912",
+  "sections": {
+    "009a": {
+      "lyrics": {
+        "content": "_故事的",
+        "sequence": "001"
+      },
+      "chord": "Em",
+      "hat": "c0a0,a0a0",
+      "drum": "k000,s00k"
+    },
+    "009b": {
+      "lyrics": {
+        "content": "小黄花",
+        "sequence": "001"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0a0",
+      "drum": "00k0,s00s"
+    },
+    "010a": {
+      "lyrics": {
+        "content": "_从出生",
+        "sequence": "002"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k000,s00k"
+    },
+    "010b": {
+      "lyrics": {
+        "content": "那年就飘着",
+        "sequence": "002"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0o0",
+      "drum": "00k0,s000"
+    },
+    "011a": {
+      "lyrics": {
+        "content": "_童年的",
+        "sequence": "003"
+      },
+      "chord": "Em",
+      "hat": "c0a0,a0a0",
+      "drum": "k000,s00k"
+    },
+    "011b": {
+      "lyrics": {
+        "content": "荡秋千",
+        "sequence": "003"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0a0",
+      "drum": "00k0,s00s"
+    },
+    "012a": {
+      "lyrics": {
+        "content": "_随记忆",
+        "sequence": "004"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k000,s00k"
+    },
+    "012b": {
+      "lyrics": {
+        "content": "一直晃到现在",
+        "sequence": "004"
+      },
+      "chord": "D",
+      "hat": "a0a0,a000",
+      "drum": "0sk0,s00k"
+    },
+    "013a": {
+      "lyrics": {
+        "content": "ReSoSoSi",
+        "sequence": "005"
+      },
+      "chord": "Em",
+      "hat": "c0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "013b": {
+      "lyrics": {
+        "content": "DoSiLa",
+        "sequence": "005"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "014a": {
+      "lyrics": {
+        "before": "SoLa",
+        "content": "SiSiSiSi",
+        "sequence": "006"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "014b": {
+      "lyrics": {
+        "content": "LaSiLaSo",
+        "sequence": "006"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "015a": {
+      "lyrics": {
+        "content": "吹着前奏",
+        "sequence": "007"
+      },
+      "chord": "Em",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "015b": {
+      "lyrics": {
+        "content": "望着天空",
+        "sequence": "007"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "016a": {
+      "lyrics": {
+        "before": "我",
+        "content": "想起花瓣",
+        "sequence": "008"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "016b": {
+      "lyrics": {
+        "content": "试着掉落",
+        "sequence": "008"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0a0",
+      "drum": "0sk0,skss"
+    },
+    "017a": {
+      "lyrics": {
+        "before": "为",
+        "content": "你翘课的那一天",
+        "sequence": "009"
+      },
+      "chord": "Em",
+      "hat": "c0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "017b": {
+      "lyrics": {
+        "content": "花落的那一天",
+        "sequence": "009"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "018a": {
+      "lyrics": {
+        "content": "教室的那一间",
+        "sequence": "010"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "018b": {
+      "lyrics": {
+        "content": "我怎么看不见",
+        "sequence": "010"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "019a": {
+      "lyrics": {
+        "content": "消失的下雨天",
+        "sequence": "011"
+      },
+      "chord": "Em",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "019b": {
+      "lyrics": {
+        "content": "我好想再淋一遍",
+        "sequence": "011"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "020a": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "012"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "020b": {
+      "lyrics": {
+        "content": "___没想到失",
+        "sequence": "012"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "021a": {
+      "lyrics": {
+        "before":"",
+        "content": "去的勇气",
+        "sequence": "013"
+      },
+      "chord": "Em",
+      "hat": "c0o0,a0a0",
+      "drum": "k000,s00k"
+    },
+    "021b": {
+      "lyrics": {
+        "content": "我还留着",
+        "sequence": "013"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0a0",
+      "drum": "00k0,s00s"
+    },
+    "022a": {
+      "lyrics": {
+        "content": "_啊___",
+        "sequence": "014"
+      },
+      "chord": "G",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "022b": {
+      "lyrics": {
+        "content": "好想再问一遍",
+        "sequence": "014"
+      },
+      "chord": "D",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "023a": {
+      "lyrics": {
+        "content": "你会等待",
+        "sequence": "015"
+      },
+      "chord": "Em",
+      "hat": "a0a0,a0a0",
+      "drum": "k0k0,s00k"
+    },
+    "023b": {
+      "lyrics": {
+        "content": "还是离开",
+        "sequence": "015"
+      },
+      "chord": "C",
+      "hat": "a0a0,a0o0",
+      "drum": "0sk0,s000"
+    },
+    "024a": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "016"
+      },
+      "chord": "D",
+      "hat": "a0a0,o0o0",
+      "drum": "k000,s00k"
+    },
+    "024b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "016"
+      },
+      "chord": "D",
+      "hat": "o0o0,0000",
+      "drum": "k0ks,slf0"
+    },
+    "025": {
+      "lyrics": {
+        "content": "刮风这天 我试过",
+        "sequence": "017"
+      },
+      "chord": "G",
+      "hat": "c0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,00k0,s000"
+    },
+    "026": {
+      "lyrics": {
+        "content": "握着你手 但偏偏",
+        "sequence": "018"
+      },
+      "chord": "Em",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s000"
+    },
+    "027a": {  
+      "lyrics": {
+        "content": "__雨渐",
+        "sequence": "019"
+      },
+      "chord": "C",
+      "hat": "o0o0,o0o0",
+      "drum": "k000,s00k"
+    },
+    "027b": {
+      "lyrics": {
+        "content": "渐 大到我",
+        "sequence": "019"
+      },
+      "chord": "D",
+      "hat": "o0o0,o0o0",
+      "drum": "0sk0,s000"
+    },
+    "028": {
+      "lyrics": {
+        "content": "看你不见",
+        "sequence": "020"
+      },
+      "chord": "G",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s0k0"
+    },
+    "029": {
+      "lyrics": {
+        "content": "还要多久 我才能",
+        "sequence": "021"
+      },
+      "chord": "D",
+      "hat": "c0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s000"
+    },
+    "030a": {
+      "lyrics": {
+        "content": "在你身边",
+        "sequence": "022"
+      },
+      "chord": "Em",
+      "hat": "o0o0,o0o0",
+      "drum": "k000,s00k"
+    },
+    "030b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "022"
+      },
+      "chord": "D",
+      "hat": "o0o0,o0o0",
+      "drum": "0sk0,s000"
+    },
+    "031": {
+      "lyrics": {
+        "before": "等",
+        "content": "到放晴的那天也许",
+        "sequence": "023"
+      },
+      "chord": "C",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s00k"
+    },
+    "032": {
+      "lyrics": {
+        "content": "我会比较好一点",
+        "sequence": "024"
+      },
+      "chord": "D",
+      "hat": "c0o0,o0o0,o0o0,0000",
+      "drum": "k000,s00s,ksks,slf0"
+    },
+    "033": {
+      "lyrics": {
+        "content": "从前从前 有个人",
+        "sequence": "025"
+      },
+      "chord": "G",
+      "hat": "c0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,00k0,s000"
+    },
+    "034": {
+      "lyrics": {
+        "content": "爱你很久,但偏偏",
+        "sequence": "026"
+      },
+      "chord": "Em",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s000"
+    },
+    "035a": {
+      "lyrics": {
+        "content": "_风渐渐",
+        "sequence": "027"
+      },
+      "chord": "C",
+      "hat": "o0o0,o0o0",
+      "drum": "k000,s00k"
+    },
+    "035b": {
+      "lyrics": {
+        "content": "_把距离",
+        "sequence": "027"
+      },
+      "chord": "D",
+      "hat": "o0o0,o0o0",
+      "drum": "0sk0,s000"
+    },
+    "036": {
+      "lyrics": {
+        "content": "吹得好远",
+        "sequence": "028"
+      },
+      "chord": "G",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,sk00"
+    },
+    "037": {
+      "lyrics": {
+        "content": "好不容易 又能再",
+        "sequence": "029"
+      },
+      "chord": "D",
+      "hat": "c0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s000"
+    },
+    "038a": {
+      "lyrics": {
+        "content": "多爱一天",
+        "sequence": "030"
+      },
+      "chord": "Em",
+      "hat": "o0o0,o0o0",
+      "drum": "k000,s00k"
+    },
+    "038b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "030"
+      },
+      "chord": "D",
+      "hat": "o0o0,o0o0",
+      "drum": "0sk0,s000"
+    },
+    "039": {
+      "lyrics": {
+        "before": "但",
+        "content": "故事的最后你好像",
+        "sequence": "031"
+      },
+      "chord": "C",
+      "hat": "o0o0,o0o0,o0o0,o0o0",
+      "drum": "k000,s00k,0sk0,s000"
+    },
+    "040": {
+      "lyrics": {
+        "content": "还是说了 oh拜拜",
+        "sequence": "032"
+      },
+      "chord": "D",
+      "hat": "c0o0,c000,00s0,0000",
+      "drum": "k000,s0s0,sl0s,skl0"
+    }
+  }
+}

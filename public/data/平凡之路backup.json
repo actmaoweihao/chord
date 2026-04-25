@@ -1,0 +1,494 @@
+{
+  "songName": "平凡之路",
+  "singer": "朴树",
+  "bpm": 84,
+  "difficultyLevel": "中级",
+  "hasChordScore": true,
+  "hasDrumScore": false,
+  "sections": {
+    "005a": {
+      "lyrics": {
+        "content": "_徘徊着的",
+        "sequence": "1"
+      },
+      "chord": "Em"
+    },
+    "005b": {
+      "lyrics": {
+        "content": "_在路上的",
+        "sequence": "1"
+      },
+      "chord": "C"
+    },
+    "006": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "1"
+      },
+      "chord": "G"
+    },
+    "007a": {
+      "lyrics": {
+        "content": "_你要走吗",
+        "sequence": "2"
+      },
+      "chord": "Em"
+    },
+    "007b": {
+      "lyrics": {
+        "content": "_via ",
+        "sequence": "2"
+      },
+      "chord": "C"
+    },
+    "008": {
+      "lyrics": {
+        "content": "via____",
+        "sequence": "2"
+      },
+      "chord": "G"
+    },
+    "009a": {
+      "lyrics": {
+        "content": "_易碎的",
+        "sequence": "3"
+      },
+      "chord": "Em"
+    },
+    "009b": {
+      "lyrics": {
+        "content": "_骄傲着",
+        "sequence": "3"
+      },
+      "chord": "C"
+    },
+    "010": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "3"
+      },
+      "chord": "G"
+    },
+    "011a": {
+      "lyrics": {
+        "content": "_那也曾",
+        "sequence": "4"
+      },
+      "chord": "Em"
+    },
+    "011b": {
+      "lyrics": {
+        "content": "是我的模",
+        "sequence": "4"
+      },
+      "chord": "C"
+    },
+    "012": {
+      "lyrics": {
+        "content": "样___",
+        "sequence": "4"
+      },
+      "chord": "G"
+    },
+    "013a": {
+      "lyrics": {
+        "content": "_沸腾着的",
+        "sequence": "5"
+      },
+      "chord": "Em"
+    },
+    "013b": {
+      "lyrics": {
+        "content": "_不安着的",
+        "sequence": "5"
+      },
+      "chord": "C"
+    },
+    "014": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "5"
+      },
+      "chord": "G"
+    },
+    "015a": {
+      "lyrics": {
+        "content": "_你要去哪",
+        "sequence": "6"
+      },
+      "chord": "Em"
+    },
+    "015b": {
+      "lyrics": {
+        "content": "_vi-a ",
+        "sequence": "6"
+      },
+      "chord": "C"
+    },
+    "016": {
+      "lyrics": {
+        "content": "vi-a____",
+        "sequence": "6"
+      },
+      "chord": "G"
+    },
+    "017a": {
+      "lyrics": {
+        "content": "_谜一样的",
+        "sequence": "7"
+      },
+      "chord": "Em"
+    },
+    "017b": {
+      "lyrics": {
+        "content": "_沉默着的",
+        "sequence": "7"
+      },
+      "chord": "C"
+    },
+    "018": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "7"
+      },
+      "chord": "G"
+    },
+    "019a": {
+      "lyrics": {
+        "content": "_故事你",
+        "sequence": "8"
+      },
+      "chord": "Em"
+    },
+    "019b": {
+      "lyrics": {
+        "content": "真的 在听",
+        "sequence": "8"
+      },
+      "chord": "C"
+    },
+    "020": {
+      "lyrics": {
+        "content": "吗___",
+        "sequence": "8"
+      },
+      "chord": "G"
+    },
+    "021a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "跨过山和大",
+        "sequence": "9"
+      },
+      "chord": "Em"
+    },
+    "021b": {
+      "lyrics": {
+        "content": "海_也穿过",
+        "sequence": "9"
+      },
+      "chord": "C"
+    },
+    "022a": {
+      "lyrics": {
+        "content": "人山人海",
+        "sequence": "9"
+      },
+      "chord": "G"
+    },
+    "022b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "9"
+      },
+      "chord": "D"
+    },
+    "023a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "拥有着的一",
+        "sequence": "10"
+      },
+      "chord": "Em"
+    },
+    "023b": {
+      "lyrics": {
+        "content": "切_转眼都",
+        "sequence": "10"
+      },
+      "chord": "C"
+    },
+    "024a": {
+      "lyrics": {
+        "content": "飘散如烟",
+        "sequence": "10"
+      },
+      "chord": "G"
+    },
+    "024b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "10"
+      },
+      "chord": "D"
+    },
+    "025a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "失落失望",
+        "sequence": "11"
+      },
+      "chord": "Em"
+    },
+    "025b": {
+      "lyrics": {
+        "content": "失掉所",
+        "sequence": "11"
+      },
+      "chord": "C"
+    },
+    "026a": {
+      "lyrics": {
+        "content": "有方向",
+        "sequence": "11"
+      },
+      "chord": "G"
+    },
+    "026b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "11"
+      },
+      "chord": "D"
+    },
+    "027a": {
+      "lyrics": {
+        "before": "直到",
+        "content": "看见平凡",
+        "sequence": "12"
+      },
+      "chord": "Em"
+    },
+    "027b": {
+      "lyrics": {
+        "content": "_才是唯",
+        "sequence": "12"
+      },
+      "chord": "C"
+    },
+    "028a": {
+      "lyrics": {
+        "content": "一的答案",
+        "sequence": "12"
+      },
+      "chord": "G"
+    },
+    "028b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "12"
+      },
+      "chord": "D"
+    },
+    "029a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "毁了我的一",
+        "sequence": "13"
+      },
+      "chord": "Em"
+    },
+    "029b": {
+      "lyrics": {
+        "content": "切_只想永",
+        "sequence": "13"
+      },
+      "chord": "C"
+    },
+    "030a": {
+      "lyrics": {
+        "content": "远地离开",
+        "sequence": "13"
+      },
+      "chord": "G"
+    },
+    "030b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "13"
+      },
+      "chord": "D"
+    },
+    "031a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "堕入无边黑",
+        "sequence": "14"
+      },
+      "chord": "Em"
+    },
+    "031b": {
+      "lyrics": {
+        "content": "暗_想挣扎",
+        "sequence": "14"
+      },
+      "chord": "C"
+    },
+    "032a": {
+      "lyrics": {
+        "content": "无法自拔",
+        "sequence": "14"
+      },
+      "chord": "G"
+    },
+    "032b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "14"
+      },
+      "chord": "D"
+    },
+    "033a": {
+      "lyrics": {
+        "before": "我曾经",
+        "content": "像你像他",
+        "sequence": "15"
+      },
+      "chord": "Em"
+    },
+    "033b": {
+      "lyrics": {
+        "content": "像那野",
+        "sequence": "15"
+      },
+      "chord": "C"
+    },
+    "034a": {
+      "lyrics": {
+        "content": "草野花",
+        "sequence": "15"
+      },
+      "chord": "G"
+    },
+    "034b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "15"
+      },
+      "chord": "D"
+    },
+    "035a": {
+      "lyrics": {
+        "before": "绝望",
+        "content": "着 也渴望着",
+        "sequence": "16"
+      },
+      "chord": "Em"
+    },
+    "035b": {
+      "lyrics": {
+        "content": "_也哭也",
+        "sequence": "16"
+      },
+      "chord": "C"
+    },
+    "036a": {
+      "lyrics": {
+        "content": "笑平凡着",
+        "sequence": "16"
+      },
+      "chord": "G"
+    },
+    "036b": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "16"
+      },
+      "chord": "D"
+    },
+    "037a": {
+      "lyrics": {
+        "content": "_时间无言",
+        "sequence": "17"
+      },
+      "chord": "Em"
+    },
+    "037b": {
+      "lyrics": {
+        "content": "如此这般",
+        "sequence": "17"
+      },
+      "chord": "C"
+    },
+    "038": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "17"
+      },
+      "chord": "G"
+    },
+    "039a": {
+      "lyrics": {
+        "content": "_明天已在",
+        "sequence": "18"
+      },
+      "chord": "Em"
+    },
+    "039b": {
+      "lyrics": {
+        "content": "_via____",
+        "sequence": "18"
+      },
+      "chord": "C"
+    },
+    "040": {
+      "lyrics": {
+        "content": "via____",
+        "sequence": "18"
+      },
+      "chord": "G"
+    },
+    "041a": {
+      "lyrics": {
+        "content": "_风吹过的",
+        "sequence": "19"
+      },
+      "chord": "Em"
+    },
+    "041b": {
+      "lyrics": {
+        "content": "路依然远",
+        "sequence": "19"
+      },
+      "chord": "C"
+    },
+    "042": {
+      "lyrics": {
+        "content": "____",
+        "sequence": "19"
+      },
+      "chord": "G"
+    },
+    "043a": {
+      "lyrics": {
+        "content": "_你的故",
+        "sequence": "20"
+      },
+      "chord": "Em"
+    },
+    "043b": {
+      "lyrics": {
+        "content": "事讲到了",
+        "sequence": "20"
+      },
+      "chord": "C"
+    },
+    "044": {
+      "lyrics": {
+        "content": "哪___",
+        "sequence": "20"
+      },
+      "chord": "G"
+    }
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "基础鼓组列表": {
+    "description": "基础鼓组和踩镲预设配置，包含各种节奏模式和歌曲适配信息",
+    "version": "1.0",
+    "lastUpdated": "2025-01-09"
+  },
+  "鼓组预设": [
+    {
+      "id": "1",
+      "name": "8Beat1稳定基础的咚次哒次",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k000,s000",
+      "description": "经典的四拍子节奏，适合流行歌曲",
+      "songFit": [
+        "We Will Rock You",
+        "Another One Bites The Dust"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "2",
+      "name": "8Beat2咚次哒次加点反拍",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k0k0,s0k0,00k0,s000,k0k0,s000",
+      "description": "在基础节奏上添加反拍变化，增加律动感",
+      "songFit": [
+        "Billie Jean",
+        "Smooth Criminal"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "3",
+      "name": "8Beat3",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s00k,00k0,s000,k000,s00k,00k0,sk00",
+      "description": "",
+      "songFit": [
+        "Billie Jean",
+        "Smooth Criminal"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "4",
+      "name": "16Beat1密集的次次次次",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s000,k000,s000",
+      "description": "连续的踩镲配合简单鼓组，适合快节奏歌曲",
+      "songFit": [
+        "Stayin' Alive",
+        "Le Freak"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "5",
+      "name": "16Beat2密集次次+咚次哒次丰富一些",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s000,k0k0,s0k0,00k0,s000,k0k0,s000",
+      "description": "密集的踩镲配合双踩鼓，节奏更加丰富",
+      "songFit": [
+        "Rock Around The Clock",
+        "Jailhouse Rock"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "6",
+      "name": "16Beat3密集次次+咚次哒次有点反拍",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s00k,00k0,s000,k000,s00k,00k0,sk00",
+      "description": "军鼓落在反拍位置，营造独特的律动感",
+      "songFit": [
+        "Back In Black",
+        "Highway To Hell"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "7",
+      "name": "Shake Beat1 基础反拍",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s00s,ksk0,s000",
+      "description": "基础的反拍节奏，适合慢节奏歌曲",
+      "songFit": [
+        "Back In Black",
+        "Highway To Hell"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "8",
+      "name": "Shake Beat2 复杂反拍",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,sk0s,ksk0,s000,k000,s00s,ks0k,s000",
+      "description": "复杂的反拍节奏，适合慢节奏歌曲",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "9",
+      "name": "2BeatPops1 强劲咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0s0,k0s0,k0s0,k0s0",
+      "description": "基础的咚哒节奏，适合慢节奏歌曲",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "10",
+      "name": "2BeatPops2 强劲咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0s0,k0sk,0ks0,kks0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "11",
+      "name": "HalfBeat1",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,00k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "12",
+      "name": "HalfBeat2",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k00k,00k0,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "13",
+      "name": "DownBeat",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "s000,s000,s0k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1c7421d7oo"
+    },
+    {
+      "id": "40",
+      "name": "咚次哒次",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k000,s000",
+      "description": " ",
+      "songFit": [
+        "Circles-Post Malone"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "41",
+      "name": "咚 哒 咚咚 哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        "晴天-周杰伦"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN",
+      "fill": [
+        {
+          "name": "经典的16分音符过门",
+          "hat": "a0a0,a0a0,a0a0,0000",
+          "drum": "k000,s000,k0k0,sshh"
+        },
+        {
+          "name": "节奏感强的切分过门",
+          "hat": "a0a0,a0a0,0000,0000",
+          "drum": "k000,s000,s0k0,s0l0"
+        },
+        {
+          "name": " 力量型摇滚过门",
+          "hat": "a0a0,a0a0,c000,0000",
+          "drum": "k000,s000,shhl,lff0"
+        },
+        {
+          "name": " 线性过门",
+          "hat": "0000,0000,0000,000c",
+          "drum": "k0s0,h0l0,k0s0,f0f0"
+        },
+        {
+          "name": " 精巧的军鼓过门",
+          "hat": "a0a0,a0a0,a0a0,a0ao",
+          "drum": "k000,s000,k0k0,tsts"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "咚 哒咚 咚 哒 ",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        "后来-刘若英"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "43",
+      "name": "咚咚哒 咚咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "44",
+      "name": "咚 哒咚 咚 哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,k000,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "45",
+      "name": "咚 哒咚 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "46",
+      "name": "咚咚 哒咚 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "47",
+      "name": "咚 哒 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "48",
+      "name": "咚 哒 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "49",
+      "name": "咚 哒咚 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "50",
+      "name": "咚咚 哒 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "51",
+      "name": "咚咚哒 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "52",
+      "name": "咚咚哒咚 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "53",
+      "name": "咚咚哒咚咚 哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "54",
+      "name": "咚咚哒咚 咚咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "55",
+      "name": "咚咚哒咚 咚咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k0k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "56",
+      "name": "咚咚哒咚 咚咚哒咚2",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,u0k0,k0k0,u0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "57",
+      "name": "次次 咚 哒 咚咚哒",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "58",
+      "name": "次次 咚 哒咚咚 哒",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s0k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "59",
+      "name": "次次 咚咚哒 咚咚哒",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k0k0,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "60",
+      "name": "次次 咚 哒咚咚 哒咚",
+      "hat": "aaaa,aaaa,aaaa,aaaa",
+      "drum": "k000,s0k0,k000,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "61",
+      "name": "《晴天》鼓型",
+      "hat": "0000,0000,0000,0000",
+      "drum": "k000,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": ""
+    },
+    {
+      "id": "62",
+      "name": "《平凡之路》鼓型",
+      "hat": "0000,0000,0000,0000",
+      "drum": "k000,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": ""
+    }
+  ],
+  "歌曲详细配置": {
+    "description": "存储具体歌曲的详细配置信息，包括分段节奏模式",
+    "version": "1.0",
+    "lastUpdated": "2025-01-09",
+    "歌曲列表": [
+      {
+        "歌名": "We Will Rock You",
+        "歌手": "Queen",
+        "BPM": 81,
+        "难度": "简单",
+        "section1": {
+          "小节范围": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k000,s000"
+        },
+        "section2": {
+          "小节范围": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k0k0,s000"
+        }
+      },
+      {
+        "歌名": "Billie Jean",
+        "歌手": "Michael Jackson",
+        "BPM": 117,
+        "难度": "中等",
+        "section1": {
+          "小节范围": "1-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k0k0,s0k0"
+        },
+        "section2": {
+          "小节范围": "17-32",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s00k,00k0,s000"
+        }
+      },
+      {
+        "歌名": "晴天",
+        "歌手": "周杰伦",
+        "BPM": 136,
+        "难度": "简单",
+        "section1": {
+          "小节范围": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s000"
+        },
+        "section2": {
+          "小节范围": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s0k0"
+        }
+      },
+      {
+        "歌名": "后来",
+        "歌手": "刘若英",
+        "BPM": 124,
+        "难度": "简单",
+        "section1": {
+          "小节范围": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s000"
+        },
+        "section2": {
+          "小节范围": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s0k0"
+        }
+      },
+      {
+        "歌名": "Stayin' Alive",
+        "歌手": "Bee Gees",
+        "BPM": 103,
+        "难度": "中等",
+        "section1": {
+          "小节范围": "1-8",
+          "hat": "aaaa,aaaa,aaaa,aaaa",
+          "drum": "k000,s000,k000,s000"
+        },
+        "section2": {
+          "小节范围": "9-16",
+          "hat": "aaaa,aaaa,aaaa,aaaa",
+          "drum": "k0k0,s000,k0k0,s000"
+        }
+      }
+    ]
+  },
+  "songDatabase": {
+    "description": "歌曲鼓谱特征信息库",
+    "version": "1.0",
+    "lastUpdated": "2025-01-09",
+    "songs": [
+      {
+        "songName": "平凡之路",
+        "artist": "朴树",
+        "BPM": 81,
+        "difficulty": "Easy",
+        "drumPatterns": {
+          "035-038": "k000,s000,00k0,s000,k000,s00k,00k0,s000",
+          "039-048": "k000,s000,00k0,s000,k000,s00k,00k0,sk00",
+          "049-057 061-066 073-096": "k00k,s000k,k0k0,s000",
+          "067-072 097-103": "k000,s00k,00k0,s000"
+        },
+        "hatPatterns": {
+          "035-048": "a0a0,a0a0,a0a0,a0a0"
+        },
+        "section1": {
+          "measureRange": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k000,s000"
+        },
+        "section2": {
+          "measureRange": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k0k0,s000"
+        }
+      },
+      {
+        "songName": "Billie Jean",
+        "artist": "Michael Jackson",
+        "BPM": 117,
+        "difficulty": "Medium",
+        "section1": {
+          "measureRange": "1-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s000,k0k0,s0k0"
+        },
+        "section2": {
+          "measureRange": "17-32",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s00k,00k0,s000"
+        }
+      },
+      {
+        "songName": "Sunny Day",
+        "artist": "Jay Chou",
+        "BPM": 136,
+        "difficulty": "Easy",
+        "section1": {
+          "measureRange": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s000"
+        },
+        "section2": {
+          "measureRange": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s0k0"
+        }
+      },
+      {
+        "songName": "Later",
+        "artist": "Rene Liu",
+        "BPM": 124,
+        "difficulty": "Easy",
+        "section1": {
+          "measureRange": "1-8",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s000"
+        },
+        "section2": {
+          "measureRange": "9-16",
+          "hat": "a0a0,a0a0,a0a0,a0a0",
+          "drum": "k000,s0k0,k000,s0k0"
+        }
+      },
+      {
+        "songName": "Stayin' Alive",
+        "artist": "Bee Gees",
+        "BPM": 103,
+        "difficulty": "Medium",
+        "section1": {
+          "measureRange": "1-8",
+          "hat": "aaaa,aaaa,aaaa,aaaa",
+          "drum": "k000,s000,k000,s000"
+        },
+        "section2": {
+          "measureRange": "9-16",
+          "hat": "aaaa,aaaa,aaaa,aaaa",
+          "drum": "k0k2,s000,k0k0,s000"
+        }
+      }
+    ]
+  }
+}

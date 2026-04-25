@@ -1,0 +1,322 @@
+﻿.page {
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  padding: clamp(14px, 1.2vw, 24px);
+}
+
+.canvas {
+  position: relative;
+  width: min(1920px, 100%);
+  height: calc(100svh - clamp(28px, 2.4vw, 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 27vw, 620px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(26px, 2.8vw, 64px);
+  row-gap: clamp(14px, 1.8vh, 34px);
+  align-items: start;
+}
+
+.speechBubble {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  z-index: 5;
+  width: min(62vw, 920px);
+  min-height: clamp(86px, 12vh, 190px);
+  padding: clamp(20px, 2.2vw, 48px) clamp(28px, 2.9vw, 66px);
+  border-radius: clamp(26px, 2.8vw, 52px);
+  border: clamp(4px, 0.5vw, 8px) solid #202124;
+  background: #ececee;
+  color: #1f2025;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(34px, 4vw, 92px);
+  font-weight: 700;
+  line-height: 1.08;
+  box-shadow:
+    0 10px 0 #141519,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.62);
+}
+
+.speechBubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(26, 27, 31, 0.86);
+  transform: translate(4px, 3px) rotate(-0.45deg);
+  pointer-events: none;
+}
+
+.topCounter {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  z-index: 6;
+  min-width: clamp(82px, 8vw, 190px);
+  text-align: center;
+  color: #f4f5f7;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(66px, 8.2vw, 176px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-shadow:
+    6px 10px 0 rgba(42, 42, 47, 0.75),
+    0 0 10px rgba(255, 255, 255, 0.16);
+  transform: rotate(-5deg);
+}
+
+.recordPanel {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  z-index: 5;
+  width: min(100%, clamp(260px, 27vw, 620px));
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.3vw, 26px);
+  padding: clamp(18px, 2vw, 36px);
+}
+
+.recordPanelCountdown {
+  justify-content: center;
+  gap: 0;
+}
+
+.micCircle {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.micIcon {
+  width: clamp(58px, 7.2vw, 132px);
+  height: clamp(58px, 7.2vw, 132px);
+  color: #d57a9b;
+  stroke-width: 2.2;
+}
+
+.countdownOnPanel {
+  margin: 0;
+  color: #f2f3f6;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(112px, 15vw, 280px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  text-shadow:
+    8px 12px 0 rgba(20, 20, 29, 0.66),
+    0 0 12px rgba(255, 255, 255, 0.18);
+}
+
+.timeValue {
+  margin: 0;
+  color: #f7a6c0;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(50px, 7vw, 152px);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.panelHint {
+  display: none;
+}
+
+.catStage {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  justify-self: center;
+  position: relative;
+  z-index: 2;
+  width: clamp(320px, 38vw, 760px);
+  margin: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.catStage::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 21%;
+  height: 10%;
+  background: #000;
+}
+
+.catVideo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: contrast(1.06) brightness(1.08);
+}
+
+.paperButton {
+  position: relative;
+  z-index: 7;
+  width: clamp(152px, 18vw, 332px);
+  height: clamp(98px, 14vh, 220px);
+  border: clamp(4px, 0.55vw, 8px) solid #202124;
+  border-radius: clamp(24px, 2.7vw, 48px);
+  background: #ececee;
+  color: #1b1c21;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(42px, 4.6vw, 102px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    0 10px 0 #141519,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.58);
+  text-transform: lowercase;
+}
+
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(24, 25, 28, 0.84);
+  transform: translate(4px, 3px) rotate(-0.55deg);
+  pointer-events: none;
+}
+
+.paperButton:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.preButton {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  align-self: end;
+}
+
+.nextButton {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+}
+
+.resultTag {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 2.2vh, 32px);
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(0, 24, 70, 0.9);
+  border: 1px solid rgba(123, 173, 255, 0.45);
+  color: #a9caf8;
+  font-size: clamp(11px, 1vw, 16px);
+}
+
+@media (max-width: 1180px) {
+  .canvas {
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 31vw, 420px);
+    column-gap: clamp(16px, 2vw, 28px);
+  }
+
+  .speechBubble {
+    width: min(66vw, 720px);
+  }
+
+  .catStage {
+    width: clamp(280px, 41vw, 560px);
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    overflow-y: auto;
+  }
+
+  .canvas {
+    height: auto;
+    min-height: calc(100svh - 20px);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    row-gap: 18px;
+  }
+
+  .speechBubble {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(92vw, 620px);
+    min-height: 82px;
+    font-size: clamp(24px, 7vw, 46px);
+  }
+
+  .topCounter {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(36px, 12vw, 66px);
+  }
+
+  .catStage {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    width: min(88vw, 460px);
+  }
+
+  .recordPanel {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    width: min(88vw, 360px);
+  }
+
+  .preButton {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+  }
+
+  .nextButton {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: end;
+  }
+
+  .paperButton {
+    width: min(42vw, 180px);
+    height: 94px;
+    font-size: clamp(34px, 10vw, 52px);
+  }
+
+  .resultTag {
+    position: static;
+    transform: none;
+    justify-self: center;
+    margin-top: -6px;
+  }
+}

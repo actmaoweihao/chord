@@ -1,0 +1,53 @@
+{
+  "_info": {
+    "description": "音乐英雄V2歌单 - 精选歌曲列表",
+    "version": "2.0",
+    "total_songs": 3,
+    "fields": {
+      "id": "歌曲唯一标识符",
+      "title": "歌曲名称",
+      "artist": "艺术家",
+      "bpm": "节拍每分钟",
+      "genre": "音乐风格",
+      "instruments": "推荐演奏乐器",
+      "difficulty": "难度等级",
+      "order": "显示顺序"
+    }
+  },
+  "songs": [
+    {
+      "id": "qingtian",
+      "title": "晴天",
+      "artist": "周杰伦",
+      "bpm": 69,
+      "genre": "流行",
+      "instruments": "吉他和弦",
+      "difficulty": "Lv.3",
+      "order": 1,
+      "coverImage": "/qingtian.jpg"
+    },
+    {
+      "id": "qingtian-drum",
+      "title": "晴天 + 鼓 版",
+      "artist": "周杰伦",
+      "bpm": 69,
+      "genre": "流行",
+      "instruments": "吉他和弦 + 鼓Loop",
+      "difficulty": "Lv.3",
+      "order": 2,
+      "coverImage": "/qingtian.jpg"
+    },
+    {
+      "id": "pingfanzhilu",
+      "title": "平凡之路",
+      "artist": "朴树",
+      "bpm": 84,
+      "genre": "民谣",
+      "instruments": "吉他和弦",
+      "difficulty": "Lv.3",
+      "order": 3,
+      "coverImage": "/pingfanzhilu.jpg"
+    }
+  ]
+
+}

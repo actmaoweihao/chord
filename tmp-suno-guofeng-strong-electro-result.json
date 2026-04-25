@@ -1,0 +1,100 @@
+{
+  "submit": {
+    "taskId": "fe4f5b1bfad2f31dc0fd315e22db3b17",
+    "raw": {
+      "code": 200,
+      "msg": "success",
+      "data": {
+        "taskId": "fe4f5b1bfad2f31dc0fd315e22db3b17"
+      }
+    }
+  },
+  "poll": {
+    "status": "SUCCESS",
+    "errorMessage": "success",
+    "tracks": [
+      {
+        "id": "30e01958-d865-4772-9158-7b53c5db9762",
+        "audioUrl": "https://tempfile.aiquickdraw.com/r/34cabee76d6d44b8a32fce303c952d32.mp3",
+        "streamAudioUrl": "https://musicfile.removeai.ai/MzBlMDE5NTgtZDg2NS00NzcyLTkxNTgtN2I1M2M1ZGI5NzYy",
+        "title": "GuofengStrongElectro-1777101329840",
+        "tags": "instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals",
+        "duration": 81.2,
+        "modelName": "chirp-crow"
+      },
+      {
+        "id": "251fc567-128e-4251-b537-358ccf7c90d5",
+        "audioUrl": "https://tempfile.aiquickdraw.com/r/389877e76ee64f6db7744bb0221353ec.mp3",
+        "streamAudioUrl": "https://musicfile.removeai.ai/MjUxZmM1NjctMTI4ZS00MjUxLWI1MzctMzU4Y2NmN2M5MGQ1",
+        "title": "GuofengStrongElectro-1777101329840",
+        "tags": "instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals",
+        "duration": 94.12,
+        "modelName": "chirp-crow"
+      }
+    ],
+    "raw": {
+      "code": 200,
+      "msg": "success",
+      "data": {
+        "taskId": "fe4f5b1bfad2f31dc0fd315e22db3b17",
+        "parentMusicId": "",
+        "param": "{\"audioWeight\":0.9,\"callBackUrl\":\"https://example.com/suno-callback\",\"customMode\":true,\"instrumental\":true,\"model\":\"V5\",\"negativeTags\":\"vocal lead, spoken word, rap, unrelated melody, acoustic demo only, overly busy drums, muddy low end\",\"prompt\":\"instrumental only, no vocals, preserve melody contour and chinese guofeng mood, stronger electronic energy\",\"style\":\"instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals\",\"styleWeight\":0.68,\"title\":\"GuofengStrongElectro-1777101329840\",\"uploadUrl\":\"https://music.cn-nb1.rains3.com/xiaobai-create/suno-style/input/1777101329269-.mp3\",\"weirdnessConstraint\":0.22}",
+        "response": {
+          "taskId": "fe4f5b1bfad2f31dc0fd315e22db3b17",
+          "sunoData": [
+            {
+              "id": "30e01958-d865-4772-9158-7b53c5db9762",
+              "audioUrl": "https://tempfile.aiquickdraw.com/r/34cabee76d6d44b8a32fce303c952d32.mp3",
+              "sourceAudioUrl": "https://cdn1.suno.ai/30e01958-d865-4772-9158-7b53c5db9762.mp3",
+              "streamAudioUrl": "https://musicfile.removeai.ai/MzBlMDE5NTgtZDg2NS00NzcyLTkxNTgtN2I1M2M1ZGI5NzYy",
+              "sourceStreamAudioUrl": "https://cdn1.suno.ai/30e01958-d865-4772-9158-7b53c5db9762.mp3",
+              "imageUrl": "https://musicfile.removeai.ai/MzBlMDE5NTgtZDg2NS00NzcyLTkxNTgtN2I1M2M1ZGI5NzYy.jpeg",
+              "sourceImageUrl": "https://cdn2.suno.ai/image_30e01958-d865-4772-9158-7b53c5db9762.jpeg",
+              "prompt": "",
+              "modelName": "chirp-crow",
+              "title": "GuofengStrongElectro-1777101329840",
+              "tags": "instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals",
+              "createTime": 1777101400279,
+              "duration": 81.2
+            },
+            {
+              "id": "251fc567-128e-4251-b537-358ccf7c90d5",
+              "audioUrl": "https://tempfile.aiquickdraw.com/r/389877e76ee64f6db7744bb0221353ec.mp3",
+              "sourceAudioUrl": "https://cdn1.suno.ai/251fc567-128e-4251-b537-358ccf7c90d5.mp3",
+              "streamAudioUrl": "https://musicfile.removeai.ai/MjUxZmM1NjctMTI4ZS00MjUxLWI1MzctMzU4Y2NmN2M5MGQ1",
+              "sourceStreamAudioUrl": "https://cdn1.suno.ai/251fc567-128e-4251-b537-358ccf7c90d5.mp3",
+              "imageUrl": "https://musicfile.removeai.ai/MjUxZmM1NjctMTI4ZS00MjUxLWI1MzctMzU4Y2NmN2M5MGQ1.jpeg",
+              "sourceImageUrl": "https://cdn2.suno.ai/image_251fc567-128e-4251-b537-358ccf7c90d5.jpeg",
+              "prompt": "",
+              "modelName": "chirp-crow",
+              "title": "GuofengStrongElectro-1777101329840",
+              "tags": "instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals",
+              "createTime": 1777101400279,
+              "duration": 94.12
+            }
+          ]
+        },
+        "status": "SUCCESS",
+        "type": "chirp-crow",
+        "operationType": "upload_cover",
+        "errorCode": null,
+        "errorMessage": null,
+        "createTime": 1777101330000
+      }
+    },
+    "attempts": 13,
+    "timedOut": false
+  },
+  "selectedTrack": {
+    "id": "30e01958-d865-4772-9158-7b53c5db9762",
+    "audioUrl": "https://tempfile.aiquickdraw.com/r/34cabee76d6d44b8a32fce303c952d32.mp3",
+    "streamAudioUrl": "https://musicfile.removeai.ai/MzBlMDE5NTgtZDg2NS00NzcyLTkxNTgtN2I1M2M1ZGI5NzYy",
+    "title": "GuofengStrongElectro-1777101329840",
+    "tags": "instrumental only, strong electronic guofeng fusion, more obvious modern chinese electro production, driving synth bass and brighter synth leads, energetic arpeggiators, pulsing sidechain feel, cinematic risers, bigger drops and stronger transition energy, preserve the original melody contour, phrase structure, harmony and oriental mood, keep percussion controlled and not overcrowded to leave room for future user drum overlay, clean punchy transient space, polished mix, no vocals",
+    "duration": 81.2,
+    "modelName": "chirp-crow"
+  },
+  "finalPath": "D:\\2026hackson\\chord\\public\\generate\\古风-strong-electro-guofeng-suno.mp3",
+  "sourceDuration": 30.432625,
+  "outputDuration": 30.432625
+}

@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "description": "统一鼓谱系统配置",
+  "symbolMappings": {
+    "hat": {
+      "a": {
+        "name": "Hi-hat (closed)",
+        "chinese": "踩镲（闭击）",
+        "audioFile": "HitHat close.wav",
+        "legacy": "1"
+      },
+      "o": {
+        "name": "Hi-hat (open)",
+        "chinese": "踩镲（开击）",
+        "audioFile": "HitHat open.wav",
+        "legacy": "2"
+      },
+      "b": {
+        "name": "Hi-hat (foot)",
+        "chinese": "踩镲（脚踩）",
+        "audioFile": "HitHat foot.wav",
+        "legacy": null
+      },
+      "c": {
+        "name": "Crash cymbal",
+        "chinese": "吊镲",
+        "audioFile": "Crash Cymbal.wav",
+        "legacy": null
+      },
+      "r": {
+        "name": "Ride cymbal",
+        "chinese": "节奏镲",
+        "audioFile": "Ride Cymbal.wav",
+        "legacy": null
+      },
+      "0": {
+        "name": "Rest",
+        "chinese": "休止符",
+        "audioFile": null,
+        "legacy": "0"
+      }
+    },
+    "drum": {
+      "k": {
+        "name": "Kick Bass",
+        "chinese": "底鼓",
+        "audioFile": "KickBass.wav",
+        "legacy": null
+      },
+      "s": {
+        "name": "Snare",
+        "chinese": "军鼓",
+        "audioFile": "Snare.wav",
+        "legacy": null
+      },
+      "u": {
+        "name": "Kick + Snare",
+        "chinese": "底鼓+军鼓",
+        "audioFile": "KickBass.wav",
+        "legacy": null
+      },
+      "t": {
+        "name": "Snare drum (cross stick)",
+        "chinese": "小鼓（交叉鼓棒）",
+        "audioFile": "SnareStick.wav",
+        "legacy": null
+      },
+      "f": {
+        "name": "Floor tom",
+        "chinese": "地通鼓",
+        "audioFile": "FloorTom.wav",
+        "legacy": "3"
+      },
+      "l": {
+        "name": "Low tom-tom",
+        "chinese": "低通鼓",
+        "audioFile": "LowTom.wav",
+        "legacy": "2"
+      },
+      "h": {
+        "name": "High tom-tom",
+        "chinese": "高通鼓",
+        "audioFile": "HighTom.wav",
+        "legacy": "1"
+      },
+      "0": {
+        "name": "Rest",
+        "chinese": "休止符",
+        "audioFile": null,
+        "legacy": "0"
+      }
+    }
+  },
+  "patternParsing": {
+    "description": "鼓谱解析规则",
+    "quarterNoteStructure": {
+      "description": "四分音符结构：每个xxxx代表一个四分音符，包含4个十六分音符",
+      "example": "1010,1020,1010,1020",
+      "explanation": "逗号分隔的四分音符，每个四分音符内的字符按十六分音符时间顺序播放"
+    },
+    "expansionRules": {
+      "description": "扩写规则：将简化的符号扩展为完整的十六分音符序列",
+      "rules": {
+        "singleChar": "单个字符扩展为四个相同字符，如 '1' -> '1111'",
+        "doubleChar": "两个字符扩展为x0x0格式，如 '12' -> '1020'",
+        "rest": "休止符 '0' 扩展为 '0000'"
+      }
+    },
+    "timing": {
+      "description": "时序规则",
+      "sixteenthNoteDuration": "每个十六分音符的时长 = 60 / (BPM * 4) 秒",
+      "quarterNoteDuration": "每个四分音符的时长 = 60 / BPM 秒",
+      "playbackOrder": "按十六分音符时间顺序依次播放，每个音效完整播放不截断"
+    }
+  },
+  "playbackEngine": {
+    "description": "播放引擎配置",
+    "audioContext": {
+      "type": "Tone.js",
+      "version": "15.1.22",
+      "loadingMethod": "CDN"
+    },
+    "scheduling": {
+      "method": "setInterval",
+      "reason": "避免Tone.js Transport调度的时间冲突问题",
+      "calculation": "interval = (60 / bpm / 4) * 1000 毫秒"
+    },
+    "audioFiles": {
+      "basePath": "/audio/",
+      "supportedFormats": ["wav", "mp3", "ogg"],
+      "preload": true,
+      "loadingStrategy": "await load() before play"
+    }
+  },
+  "legacySupport": {
+    "description": "旧版本符号兼容性",
+    "enabled": true,
+    "migration": {
+      "hat": {
+        "1": "a",
+        "2": "o",
+        "0": "0"
+      },
+      "drum": {
+        "1": "h",
+        "2": "l", 
+        "3": "f",
+        "0": "0"
+      }
+    }
+  },
+  "validation": {
+    "description": "数据验证规则",
+    "patternValidation": {
+      "allowedCharacters": {
+        "hat": ["a", "o", "b", "c", "r", "0"],
+        "drum": ["k", "s", "u", "t", "f", "l", "h", "0"]
+      },
+      "structureValidation": "必须符合 xxxx,xxxx 格式",
+      "lengthValidation": "每个四分音符必须包含4个字符"
+    }
+  }
+}

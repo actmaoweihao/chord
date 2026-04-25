@@ -1,0 +1,231 @@
+{
+  
+  "鼓组预设": [
+    {
+      "id": "1",
+      "name": "咚次哒次",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k000,s000",
+      "bpm":"60,80,100",
+      "description": " ",
+      "songFit": [
+        "Circles-Post Malone"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "2",
+      "name": "咚 哒 咚咚 哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        "晴天-周杰伦"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN",
+      "fill": [
+        {
+          "name": "经典的16分音符过门",
+          "hat": "a0a0,a0a0,a0a0,0000",
+          "drum": "k000,s000,k0k0,sshh"
+        },
+        {
+          "name": "节奏感强的切分过门",
+          "hat": "a0a0,a0a0,0000,0000",
+          "drum": "k000,s000,s0k0,s0l0"
+        },
+        {
+          "name": " 力量型摇滚过门",
+          "hat": "a0a0,a0a0,c000,0000",
+          "drum": "k000,s000,shhl,lff0"
+        },
+        {
+          "name": " 线性过门",
+          "hat": "0000,0000,0000,000c",
+          "drum": "k0s0,h0l0,k0s0,f0f0"
+        },
+        {
+          "name": " 精巧的军鼓过门",
+          "hat": "a0a0,a0a0,a0a0,a0ao",
+          "drum": "k000,s000,k0k0,tsts"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "咚 哒咚 咚 哒 ",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        "后来-刘若英"
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "4",
+      "name": "咚咚哒 咚咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "5",
+      "name": "咚 哒咚 咚 哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,k000,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "6",
+      "name": "咚 哒咚 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "7",
+      "name": "咚咚 哒咚 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "8",
+      "name": "咚 哒 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "9",
+      "name": "咚 哒 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s000,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "10",
+      "name": "咚 哒咚 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k000,s0k0,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "11",
+      "name": "咚咚 哒 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "12",
+      "name": "咚咚 哒 咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,00k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "13",
+      "name": "咚咚哒 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s000,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "14",
+      "name": "咚咚哒咚 咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,00k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "15",
+      "name": "咚咚哒咚咚 哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k000,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "16",
+      "name": "咚咚哒咚 咚咚哒",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k0k0,s000",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "17",
+      "name": "咚咚哒咚 咚咚哒咚",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,s0k0,k0k0,s0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    },
+    {
+      "id": "18",
+      "name": "咚咚哒咚 咚咚哒咚2",
+      "hat": "a0a0,a0a0,a0a0,a0a0",
+      "drum": "k0k0,u0k0,k0k0,u0k0",
+      "description": " ",
+      "songFit": [
+        " "
+      ],
+      "URLfrom": "https://www.bilibili.com/video/BV1Zq4y1N7GN"
+    }
+  ]
+}

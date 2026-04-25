@@ -1,0 +1,763 @@
+.mainShell {
+  min-height: 100svh;
+  background: #000;
+}
+
+.playBoardPage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.playBoardContent {
+  position: relative;
+  z-index: 1;
+  width: min(1540px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(18px, 2.6vh, 30px) clamp(14px, 3vw, 40px);
+}
+
+.playMainLayout {
+  margin-top: clamp(12px, 2vh, 22px);
+  display: grid;
+  grid-template-columns: minmax(320px, 52%) minmax(340px, 48%);
+  gap: clamp(18px, 2.6vw, 34px);
+  align-items: end;
+}
+
+.phoneStage {
+  position: relative;
+}
+
+.phonePreButton {
+  position: absolute;
+  top: clamp(10px, 1.4vh, 14px);
+  left: clamp(12px, 1.1vw, 16px);
+  z-index: 4;
+  width: clamp(102px, 9.6vw, 132px);
+  min-height: clamp(58px, 7.6vh, 74px);
+  font-size: clamp(34px, 2.8vw, 52px);
+  border-radius: 20px;
+}
+
+.phonePreButton::after {
+  border-radius: 20px;
+}
+
+.phoneShell {
+  position: relative;
+  width: min(100%, 730px);
+  margin-left: clamp(0px, 0.6vw, 10px);
+  border-radius: 22px;
+  border: 3px solid #3a3a3a;
+  box-shadow:
+    0 10px 0 rgba(8, 8, 8, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+    0 22px 42px rgba(0, 0, 0, 0.5);
+  background:
+    radial-gradient(circle at 8% 6%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 26%),
+    linear-gradient(162deg, #0c0c0d 0%, #17181a 52%, #101113 100%);
+  overflow: hidden;
+}
+
+.phoneShell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 24%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(circle at 88% 92%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.phoneShell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.phoneViewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(100svh - 210px);
+  min-height: 560px;
+  max-height: 860px;
+  overflow: hidden;
+  filter: grayscale(1) saturate(0.3) contrast(1.04) brightness(0.92);
+}
+
+.rightBoard {
+  position: relative;
+  min-height: calc(100svh - 72px);
+  padding-right: clamp(10px, 1.8vw, 26px);
+  overflow: visible;
+}
+
+.whiteSketchPanel {
+  position: absolute;
+  top: clamp(74px, 10vh, 128px);
+  left: clamp(18px, 3.5vw, 66px);
+  width: min(95%, 620px);
+  height: clamp(220px, 24vh, 318px);
+  background: #efefef;
+  border-radius: 56px;
+  border: 4px solid #171717;
+  box-shadow:
+    0 8px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+}
+
+.whiteSketchPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 56px;
+  border: 2px solid rgba(30, 30, 30, 0.75);
+  transform: translate(3px, 2px) rotate(-0.5deg);
+  pointer-events: none;
+}
+
+.playNotes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.playNoteOne {
+  top: clamp(314px, 34vh, 392px);
+  right: 44%;
+}
+
+.playNoteTwo {
+  top: clamp(372px, 40vh, 438px);
+  right: 30%;
+  animation-delay: -0.9s;
+}
+
+.playNoteThree {
+  top: clamp(418px, 46vh, 500px);
+  right: 24%;
+  animation-delay: -1.4s;
+}
+
+.playNoteFour {
+  top: clamp(516px, 57vh, 612px);
+  right: 11%;
+  animation-delay: -2s;
+}
+
+.playNoteFive {
+  top: clamp(838px, 87vh, 940px);
+  right: 6%;
+  animation-delay: -2.6s;
+}
+
+.bandCats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bandCatVideo {
+  position: absolute;
+  object-fit: contain;
+  filter: contrast(1.18) brightness(1.16);
+  border-radius: 10px;
+  /* 裁掉素材左上角角标区域 */
+  clip-path: inset(22px 0 0 0);
+}
+
+.bandCatDrum {
+  top: clamp(8px, 2vh, 20px);
+  right: clamp(4px, 0.6vw, 12px);
+  width: min(45%, 312px);
+}
+
+.bandCatSinger {
+  top: clamp(308px, 34vh, 406px);
+  left: clamp(-2px, 0.4vw, 8px);
+  width: min(49%, 352px);
+}
+
+.bandCatGuitar {
+  top: clamp(516px, 57vh, 620px);
+  right: clamp(-2px, 0.2vw, 8px);
+  width: min(43%, 302px);
+}
+
+.bandCatPiano {
+  right: clamp(-8px, 0.2vw, 8px);
+  bottom: clamp(6px, 0.8vh, 16px);
+  width: min(44%, 314px);
+}
+
+.libraryPage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 45% 56%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.34) 68%, rgba(0, 0, 0, 0.66) 100%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.2) 0%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.libraryContent {
+  position: relative;
+  z-index: 1;
+  width: min(1500px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(22px, 3vh, 34px) clamp(18px, 4.8vw, 72px) clamp(26px, 4vh, 40px);
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) minmax(130px, 210px) minmax(260px, 520px);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.paperButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efefef;
+  color: #181818;
+  border-radius: 26px;
+  border: 4px solid #171717;
+  box-shadow:
+    0 7px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", cursive;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  user-select: none;
+}
+
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  border: 2px solid rgba(30, 30, 30, 0.75);
+  transform: translate(3px, 2px) rotate(-0.8deg);
+  pointer-events: none;
+}
+
+.preButton,
+.switchButton {
+  min-height: clamp(64px, 8.8vh, 92px);
+  font-size: clamp(42px, 4.1vw, 62px);
+}
+
+.preButton {
+  width: min(100%, 178px);
+}
+
+.switchButton {
+  width: min(100%, 200px);
+  cursor: pointer;
+}
+
+.switchButton:hover {
+  transform: translateY(-1px);
+}
+
+.switchButton:active {
+  transform: translateY(3px);
+}
+
+.modeButton {
+  width: min(100%, 480px);
+  min-height: clamp(74px, 9.6vh, 108px);
+  justify-self: end;
+  font-size: clamp(46px, 4.5vw, 70px);
+}
+
+.mainLayout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 42%);
+  align-items: start;
+  gap: clamp(20px, 3.2vw, 56px);
+  margin-top: clamp(38px, 9vh, 92px);
+}
+
+.songColumn {
+  width: min(100%, 920px);
+  min-height: clamp(460px, 62vh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 2.4vh, 28px);
+}
+
+.songCard,
+.statusCard {
+  position: relative;
+  width: 100%;
+  min-height: clamp(78px, 11.4vh, 116px);
+  display: grid;
+  grid-template-columns: minmax(180px, 1.95fr) auto auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(14px, 2.1vw, 24px) clamp(20px, 2.4vw, 30px);
+  border-radius: 30px;
+  border: 4px solid #171717;
+  background: #efefef;
+  color: #1b1b1b;
+  box-shadow:
+    0 8px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", cursive;
+}
+
+.songCard::after,
+.statusCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  border: 2px solid rgba(30, 30, 30, 0.75);
+  transform: translate(3px, 2px) rotate(-0.5deg);
+  pointer-events: none;
+}
+
+.songCard {
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.songCard:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+}
+
+.songCard:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 5px 0 #161616,
+    0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+}
+
+.songCardSelected {
+  outline: 4px solid #00d9cf;
+  outline-offset: -8px;
+}
+
+.songTitle {
+  font-size: clamp(34px, 3.6vw, 52px);
+  white-space: nowrap;
+}
+
+.songBpm,
+.songKey {
+  font-size: clamp(32px, 3.6vw, 48px);
+  white-space: nowrap;
+}
+
+.statusCard {
+  font-size: clamp(30px, 3.2vw, 44px);
+  justify-content: center;
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.visualColumn {
+  position: relative;
+  min-height: clamp(460px, 62vh, 760px);
+}
+
+.catStage {
+  position: absolute;
+  right: 0;
+  bottom: -34px;
+  width: min(100%, 520px);
+  aspect-ratio: 0.9;
+  margin: 0;
+}
+
+.catVideo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  filter: contrast(1.2) brightness(1.18);
+}
+
+.catActive {
+  opacity: 1;
+}
+
+.catTopLeft {
+  transform: translate(10px, 0) scale(0.94);
+}
+
+.catTopRight {
+  transform: translate(12px, 2px) scale(0.96);
+}
+
+.catBottomLeft {
+  transform: translate(8px, 8px) scale(0.98);
+}
+
+.catBottomRight {
+  transform: translate(8px, 4px) scale(1);
+}
+
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(48px, 4.6vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 2px #fff;
+  animation: note-float 3.8s ease-in-out infinite;
+}
+
+.noteOne {
+  top: 8%;
+  right: 34%;
+}
+
+.noteTwo {
+  top: 16%;
+  right: 9%;
+  animation-delay: -0.8s;
+}
+
+.noteThree {
+  top: 27%;
+  right: 24%;
+  animation-delay: -1.6s;
+}
+
+.noteFour {
+  top: 42%;
+  right: 6%;
+  animation-delay: -0.3s;
+}
+
+.noteFive {
+  top: 52%;
+  right: 4%;
+  animation-delay: -1.2s;
+}
+
+.noteSix {
+  top: 73%;
+  right: 2%;
+  animation-delay: -2.2s;
+}
+
+.navRail {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12px, 1.8vh, 20px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: min(2.4vw, 18px);
+  z-index: 6;
+}
+
+.navDot {
+  width: clamp(66px, 12vw, 118px);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes note-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .preButton,
+  .switchButton {
+    min-height: clamp(58px, 7.6vh, 82px);
+  }
+
+  .modeButton {
+    min-height: clamp(66px, 8.6vh, 94px);
+  }
+
+  .songTitle,
+  .songBpm,
+  .songKey {
+    font-size: clamp(26px, 3.2vw, 42px);
+  }
+
+  .playMainLayout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rightBoard {
+    min-height: 540px;
+  }
+
+  .whiteSketchPanel {
+    left: 0;
+    width: min(100%, 620px);
+  }
+
+  .bandCatDrum {
+    width: min(42%, 258px);
+    top: 6px;
+  }
+
+  .bandCatSinger {
+    width: min(46%, 300px);
+    top: 246px;
+    left: 0;
+  }
+
+  .bandCatGuitar {
+    width: min(38%, 220px);
+    top: 370px;
+  }
+
+  .bandCatPiano {
+    width: min(40%, 230px);
+    bottom: -4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .libraryContent {
+    padding-inline: clamp(12px, 4vw, 24px);
+  }
+
+  .headerRow {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "pre switch"
+      "mode mode";
+  }
+
+  .preButton {
+    grid-area: pre;
+    justify-self: start;
+  }
+
+  .switchButton {
+    grid-area: switch;
+    justify-self: end;
+  }
+
+  .modeButton {
+    grid-area: mode;
+    justify-self: center;
+    width: min(100%, 460px);
+  }
+
+  .mainLayout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: clamp(16px, 3vh, 28px);
+  }
+
+  .visualColumn {
+    min-height: 360px;
+    order: 2;
+  }
+
+  .songColumn {
+    order: 1;
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .catStage {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(85vw, 430px);
+  }
+
+  .note {
+    font-size: clamp(34px, 8vw, 62px);
+  }
+
+  .noteOne {
+    top: 4%;
+    right: 58%;
+  }
+
+  .noteTwo {
+    top: 10%;
+    right: 20%;
+  }
+
+  .noteThree {
+    top: 24%;
+    right: 48%;
+  }
+
+  .noteFour {
+    top: 40%;
+    right: 16%;
+  }
+
+  .noteFive {
+    top: 52%;
+    right: 12%;
+  }
+
+  .playBoardContent {
+    padding-inline: clamp(12px, 4vw, 24px);
+  }
+
+  .phoneShell {
+    width: 100%;
+  }
+
+  .phonePreButton {
+    top: 8px;
+    left: 10px;
+    width: clamp(96px, 25vw, 118px);
+    min-height: clamp(52px, 7vh, 64px);
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .phoneViewport {
+    height: calc(100svh - 120px);
+    min-height: 640px;
+  }
+
+  .rightBoard {
+    min-height: 460px;
+    overflow: hidden;
+  }
+
+  .whiteSketchPanel {
+    top: 10px;
+    height: 180px;
+    border-radius: 34px;
+  }
+
+  .whiteSketchPanel::after {
+    border-radius: 34px;
+  }
+
+  .bandCatDrum {
+    width: 44%;
+    top: 0;
+  }
+
+  .bandCatSinger {
+    width: 52%;
+    top: 210px;
+    left: -2px;
+  }
+
+  .bandCatGuitar {
+    width: 46%;
+    top: 322px;
+  }
+
+  .bandCatPiano {
+    width: 50%;
+    bottom: -4px;
+  }
+
+  .playNoteOne {
+    top: 208px;
+    right: 42%;
+  }
+
+  .playNoteTwo {
+    top: 246px;
+    right: 28%;
+  }
+
+  .playNoteThree {
+    top: 272px;
+    right: 20%;
+  }
+
+  .playNoteFour {
+    top: 364px;
+    right: 11%;
+  }
+
+  .playNoteFive {
+    top: 438px;
+    right: 6%;
+  }
+}
+
+@media (max-width: 640px) {
+  .paperButton {
+    border-width: 3px;
+  }
+
+  .songCard,
+  .statusCard {
+    min-height: 76px;
+    border-width: 3px;
+    border-radius: 26px;
+    grid-template-columns: minmax(120px, 1.55fr) auto auto;
+    padding: 14px 18px;
+  }
+
+  .songCard::after,
+  .statusCard::after,
+  .paperButton::after {
+    border-radius: 26px;
+  }
+
+  .songTitle,
+  .songBpm,
+  .songKey {
+    font-size: clamp(22px, 6.4vw, 30px);
+  }
+
+  .preButton,
+  .switchButton {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .modeButton {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+}

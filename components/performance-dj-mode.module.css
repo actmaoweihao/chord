@@ -1,0 +1,546 @@
+.page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100svh;
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding: clamp(18px, 2.6vh, 34px) clamp(14px, 2.6vw, 38px) clamp(24px, 3.2vh, 40px);
+  font-family: "Rajdhani", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: none;
+}
+
+.paperButton {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #111;
+  user-select: none;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.paperButton::before,
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paperButton::before {
+  z-index: -2;
+  background: linear-gradient(160deg, rgba(17, 31, 58, 0.95), rgba(11, 18, 36, 0.97));
+  border-radius: 22px;
+  border: 2px solid rgba(96, 195, 255, 0.66);
+  box-shadow:
+    0 8px 24px rgba(0, 6, 20, 0.9),
+    0 0 0 1px rgba(109, 203, 255, 0.24) inset,
+    0 0 22px rgba(60, 173, 255, 0.2);
+}
+
+.paperButton::after {
+  z-index: -1;
+  border-radius: 22px;
+  border: 1px solid rgba(24, 42, 78, 0.9);
+  transform: translate(1px, 1px);
+}
+
+.preButton {
+  position: relative;
+  z-index: 5;
+  width: clamp(132px, 10vw, 196px);
+  min-height: clamp(80px, 12vh, 138px);
+  font-size: clamp(42px, 3.3vw, 66px);
+  color: rgba(192, 243, 255, 0.95);
+  text-shadow: 0 0 14px rgba(95, 208, 255, 0.48);
+}
+
+.mainGrid {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - clamp(76px, 8.8vh, 112px));
+  margin-top: clamp(8px, 1.2vh, 16px);
+  display: grid;
+  grid-template-columns: minmax(560px, 1fr) minmax(360px, 42%);
+  gap: clamp(18px, 2.4vw, 34px);
+}
+
+.padColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(52px, 6.6vh, 92px);
+  gap: clamp(42px, 5.8vh, 94px);
+}
+
+.buttonRow {
+  width: min(100%, 1080px);
+}
+
+.buttonRowFour {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: clamp(16px, 1.6vw, 30px);
+}
+
+.buttonRowTwo {
+  width: min(54%, 440px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(126px, 1fr));
+  gap: clamp(20px, 2vw, 34px);
+}
+
+.padButton {
+  --pad-neon: #55e6ff;
+  --pad-neon-soft: rgba(85, 230, 255, 0.35);
+  --pad-neon-core: #d8f7ff;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translateZ(0);
+}
+
+.padButton::before,
+.padButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.padButton::before {
+  border-radius: clamp(18px, 2.1vw, 32px);
+  background:
+    radial-gradient(circle at 26% 18%, rgba(127, 166, 255, 0.24), rgba(18, 25, 46, 0.08) 30%),
+    linear-gradient(160deg, rgba(18, 27, 52, 0.98), rgba(8, 15, 29, 0.98));
+  border: 2px solid color-mix(in srgb, var(--pad-neon) 64%, #0f172f 36%);
+  box-shadow:
+    0 9px 18px rgba(0, 3, 14, 0.95),
+    0 0 0 1px rgba(149, 214, 255, 0.15) inset,
+    0 0 18px var(--pad-neon-soft);
+}
+
+.padButton::after {
+  inset: 1px;
+  border-radius: clamp(18px, 2.1vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--pad-neon) 74%, #111f3f 26%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55) inset,
+    0 0 14px color-mix(in srgb, var(--pad-neon) 56%, transparent 44%);
+  opacity: 0.84;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.padLabel {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: color-mix(in srgb, var(--pad-neon) 76%, #dff6ff 24%);
+  font-size: clamp(30px, 2.2vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--pad-neon) 56%, transparent 44%),
+    0 0 2px rgba(220, 248, 255, 0.42);
+}
+
+.bottomGlowTrack {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: clamp(8px, 1.1vh, 12px);
+  height: clamp(8px, 1.2vh, 12px);
+  border-radius: 999px;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(40, 60, 102, 0.2), rgba(68, 100, 170, 0.55), rgba(40, 60, 102, 0.2));
+  box-shadow: 0 0 8px rgba(108, 171, 255, 0.26);
+}
+
+.bottomGlowFlash {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: clamp(8px, 1.1vh, 12px);
+  height: clamp(10px, 1.3vh, 14px);
+  border-radius: 999px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--pad-neon) 44%, transparent 56%),
+    color-mix(in srgb, var(--pad-neon-core) 84%, white 16%),
+    color-mix(in srgb, var(--pad-neon) 44%, transparent 56%)
+  );
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--pad-neon) 88%, transparent 12%),
+    0 0 38px color-mix(in srgb, var(--pad-neon) 48%, transparent 52%);
+  animation: bottom-flash 260ms ease-out forwards;
+}
+
+.padNeonPulse {
+  position: absolute;
+  inset: -2%;
+  border-radius: clamp(20px, 2.3vw, 34px);
+  border: 2px solid color-mix(in srgb, var(--pad-neon) 92%, #dff7ff 8%);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--pad-neon) 84%, transparent 16%),
+    0 0 54px color-mix(in srgb, var(--pad-neon) 44%, transparent 56%);
+  animation: pad-pulse 360ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.padEdgeSweep {
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(18px, 2.1vw, 32px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.padEdgeSweep::before {
+  content: "";
+  position: absolute;
+  inset: -40% -90%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--pad-neon-core) 90%, #fff 10%) 50%,
+    transparent 65%
+  );
+  opacity: 0.82;
+  transform: translateX(-42%) rotate(8deg);
+  animation: pad-sweep 300ms ease-out forwards;
+}
+
+.buttonRow:nth-child(1) .padButton:nth-child(2),
+.buttonRow:nth-child(1) .padButton:nth-child(4),
+.buttonRow:nth-child(2) .padButton:nth-child(2),
+.buttonRow:nth-child(2) .padButton:nth-child(4) {
+  --pad-neon: #6b8dff;
+  --pad-neon-soft: rgba(107, 141, 255, 0.36);
+}
+
+.buttonRow:nth-child(2) .padButton:nth-child(1),
+.buttonRow:nth-child(2) .padButton:nth-child(3) {
+  --pad-neon: #6fffc8;
+  --pad-neon-soft: rgba(111, 255, 200, 0.34);
+}
+
+.buttonRow:nth-child(3) .padButton:nth-child(1) {
+  --pad-neon: #ffab4d;
+  --pad-neon-soft: rgba(255, 171, 77, 0.34);
+}
+
+.buttonRow:nth-child(3) .padButton:nth-child(2) {
+  --pad-neon: #4fd0ff;
+  --pad-neon-soft: rgba(79, 208, 255, 0.34);
+}
+
+.padButton:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55) inset,
+    0 0 22px color-mix(in srgb, var(--pad-neon) 72%, transparent 28%);
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 0;
+  padding-right: clamp(8px, 1.3vw, 22px);
+  transform: translateY(clamp(-115px, -8vh, -68px));
+}
+
+.catWrap {
+  width: min(100%, 500px);
+  aspect-ratio: 1.2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.catVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: contrast(1.35) brightness(1.22) grayscale(1);
+}
+
+.turntableWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(8px, 1.2vh, 14px);
+}
+
+.turnHints {
+  display: flex;
+  gap: 10px;
+  margin-right: clamp(12px, 1.1vw, 22px);
+}
+
+.turnHint {
+  position: relative;
+  overflow: hidden;
+  min-width: 76px;
+  border: 2px solid rgba(91, 188, 255, 0.82);
+  background: linear-gradient(165deg, rgba(16, 30, 60, 0.9), rgba(10, 18, 36, 0.92));
+  border-radius: 999px;
+  color: #b9edff;
+  padding: 6px 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(80, 192, 255, 0.25);
+}
+
+.turnHintLabel {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.turnHintTip {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.86;
+}
+
+.turnHintFlash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 68%);
+  animation: hint-flash 230ms ease-out forwards;
+}
+
+.turntable {
+  width: clamp(230px, 24vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  overflow: visible;
+}
+
+.turntable:active {
+  cursor: grabbing;
+}
+
+.turntable::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 26%, rgba(74, 106, 170, 0.35), rgba(20, 30, 55, 0.92));
+  border: 3px solid rgba(103, 184, 255, 0.82);
+  box-shadow:
+    0 16px 26px rgba(0, 3, 14, 0.96),
+    0 0 0 2px rgba(20, 33, 62, 0.88) inset;
+}
+
+.turntableDisc {
+  position: absolute;
+  inset: 2.8%;
+  border-radius: 50%;
+  transform: rotate(var(--dial-rotation));
+  transition: transform 70ms linear;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(117, 160, 255, 0.25), rgba(18, 28, 52, 0.08) 34%, rgba(12, 18, 34, 0.2) 58%, rgba(20, 37, 70, 0.22) 100%),
+    repeating-conic-gradient(rgba(162, 211, 255, 0.17) 0deg 2deg, rgba(39, 67, 112, 0.06) 2deg 8deg);
+  border: 2px solid rgba(126, 203, 255, 0.92);
+}
+
+.turntableSpinFlash {
+  --dial-fx-main: #56d4ff;
+  --dial-fx-soft: rgba(86, 212, 255, 0.45);
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--dial-fx-main) 88%, #fff 12%);
+  box-shadow:
+    0 0 30px color-mix(in srgb, var(--dial-fx-main) 84%, transparent 16%),
+    0 0 66px var(--dial-fx-soft),
+    0 0 26px color-mix(in srgb, var(--dial-fx-main) 42%, rgba(255, 145, 61, 0.38) 58%) inset;
+  animation: dial-pulse 300ms ease-out forwards;
+}
+
+.turntableRing,
+.turntableRingInner {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid rgba(246, 246, 246, 0.88);
+}
+
+.turntableRing {
+  inset: 11%;
+}
+
+.turntableRingInner {
+  inset: 27%;
+  border-width: 2px;
+}
+
+.turntableCenter {
+  position: absolute;
+  inset: 43%;
+  border-radius: 50%;
+  background: #f6f6f6;
+  border: 3px solid #1e1e1e;
+  box-shadow: 0 2px 0 #151515;
+}
+
+.turntableNeedleMark {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 8px;
+  height: 26%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.95), rgba(17, 17, 17, 0.1));
+}
+
+@keyframes bottom-flash {
+  0% {
+    opacity: 1;
+    transform: scaleX(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes pad-pulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pad-sweep {
+  0% {
+    opacity: 0.85;
+    transform: translateX(-42%) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(62%) rotate(8deg);
+  }
+}
+
+@keyframes hint-flash {
+  0% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dial-pulse {
+  0% {
+    opacity: 0.94;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+@media (max-width: 1240px) {
+  .mainGrid {
+    grid-template-columns: minmax(430px, 1fr) minmax(320px, 44%);
+  }
+
+  .padColumn {
+    padding-top: clamp(22px, 4.8vh, 66px);
+    gap: clamp(28px, 4.2vh, 68px);
+  }
+}
+
+@media (max-width: 980px) {
+  .page {
+    overflow-y: auto;
+  }
+
+  .mainGrid {
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 14px;
+  }
+
+  .padColumn {
+    order: 2;
+    padding-top: 8px;
+    gap: 24px;
+  }
+
+  .buttonRowFour {
+    grid-template-columns: repeat(4, minmax(64px, 1fr));
+    gap: 12px;
+  }
+
+  .buttonRowTwo {
+    width: min(66%, 280px);
+    gap: 14px;
+  }
+
+  .rightColumn {
+    order: 1;
+    align-items: center;
+    gap: 14px;
+    padding-right: 0;
+    transform: none;
+  }
+
+  .catWrap {
+    width: min(100%, 400px);
+    aspect-ratio: 1.28;
+  }
+
+  .turntableWrap {
+    align-items: center;
+    width: 100%;
+  }
+
+  .turnHints {
+    margin-right: 0;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "audioUrl": "https://music.cn-nb1.rains3.com/minimax-cover-test/1777010340434-preprocess-inspect.mp3",
+  "httpStatus": 200,
+  "topKeys": [
+    "cover_feature_id",
+    "formatted_lyrics",
+    "audio_duration",
+    "trace_id",
+    "structure_result",
+    "base_resp"
+  ],
+  "dataKeys": null,
+  "result": {
+    "cover_feature_id": "c3325205a9bf0ad7d60c52f715e65386",
+    "formatted_lyrics": "[Chorus 1]\n\n[Chorus 2]\n\n[Inst]\n\n[Verse]",
+    "audio_duration": 59.97714285714286,
+    "trace_id": "063a39b468788bd53fdb118002b877ac",
+    "structure_result": "{\"num_segments\":4,\"segments\":[{\"end\":15.001,\"label\":\"chorus\",\"start\":0},{\"end\":30.001,\"label\":\"chorus\",\"start\":15.001},{\"end\":45.002,\"label\":\"inst\",\"start\":30.001},{\"end\":60.002,\"label\":\"verse\",\"start\":45.002}]}",
+    "base_resp": {
+      "status_code": 0,
+      "status_msg": "success"
+    }
+  }
+}

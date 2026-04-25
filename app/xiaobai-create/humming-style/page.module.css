@@ -1,0 +1,461 @@
+.page {
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+  padding:
+    max(env(safe-area-inset-top), clamp(14px, 1.4vw, 22px))
+    max(env(safe-area-inset-right), clamp(16px, 1.8vw, 28px))
+    max(env(safe-area-inset-bottom), clamp(14px, 1.4vw, 22px))
+    max(env(safe-area-inset-left), clamp(16px, 1.8vw, 28px));
+}
+
+.stage {
+  width: min(1820px, 100%);
+  min-height: calc(100svh - clamp(24px, 3vw, 44px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: clamp(10px, 1.2vh, 18px);
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+
+.paperTitle {
+  position: relative;
+  margin: 0;
+  width: min(760px, 56vw);
+  min-height: clamp(88px, 10.4vh, 138px);
+  padding: clamp(14px, 1.6vw, 24px) clamp(28px, 2.4vw, 42px);
+  border: 6px solid #1a1c22;
+  border-radius: clamp(28px, 2.8vw, 44px);
+  background: #ececef;
+  color: #171922;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(44px, 3.9vw, 78px);
+  font-weight: 700;
+  line-height: 1.04;
+  box-shadow:
+    0 10px 0 #0f1116,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+.paperTitle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(24, 26, 34, 0.88);
+  transform: translate(3px, 2px) rotate(-0.55deg);
+  pointer-events: none;
+}
+
+.paperButton {
+  position: relative;
+  border: 6px solid #1a1c22;
+  border-radius: clamp(24px, 2.5vw, 38px);
+  background: #ececef;
+  color: #171922;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    0 10px 0 #0f1116,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(24, 26, 34, 0.86);
+  transform: translate(3px, 2px) rotate(-0.55deg);
+  pointer-events: none;
+}
+
+.paperButton:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.switchButton {
+  min-width: clamp(146px, 11vw, 210px);
+  min-height: clamp(82px, 9vh, 124px);
+  padding: clamp(12px, 1.2vw, 18px) clamp(14px, 1.6vw, 24px);
+  font-size: clamp(54px, 3.5vw, 76px);
+}
+
+.contentRow {
+  min-height: 0;
+}
+
+.contentGrid {
+  min-height: clamp(600px, 66vh, 860px);
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(230px, 19vw, 390px) minmax(620px, 1fr) clamp(230px, 19vw, 390px);
+  gap: clamp(16px, 1.6vw, 30px);
+}
+
+.leftRail,
+.rightRail {
+  position: relative;
+  min-height: 100%;
+  pointer-events: none;
+}
+
+.mainColumn {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: clamp(10px, 1vh, 16px);
+}
+
+.songList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.2vh, 18px);
+  padding-top: clamp(8px, 1vh, 16px);
+}
+
+.styleCard {
+  position: relative;
+  border: 6px solid #1c1e24;
+  border-radius: clamp(30px, 2.8vw, 42px);
+  background: #ececef;
+  text-align: left;
+  padding: clamp(16px, 1.5vw, 22px) clamp(20px, 1.8vw, 28px);
+  min-height: clamp(132px, 14.5vh, 186px);
+  box-shadow:
+    0 10px 0 #0f1116,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+
+.styleCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(24, 26, 34, 0.84);
+  transform: translate(3px, 2px) rotate(-0.45deg);
+  pointer-events: none;
+}
+
+.styleCardActive {
+  outline: 4px solid #00d9cf;
+  outline-offset: -8px;
+}
+
+.styleName {
+  margin: 0;
+  color: #171922;
+  font-size: clamp(30px, 2.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.styleDescription {
+  margin: clamp(8px, 0.7vh, 10px) 0 0;
+  color: #494f5d;
+  font-size: clamp(15px, 1.1vw, 22px);
+  line-height: 1.42;
+}
+
+.styleMeta {
+  margin: clamp(8px, 0.7vh, 10px) 0 0;
+  color: #1d7178;
+  font-size: clamp(14px, 1vw, 20px);
+  font-weight: 700;
+}
+
+.previewPanel {
+  border: 4px solid #1c1e24;
+  border-radius: clamp(24px, 2.2vw, 36px);
+  background: #ececef;
+  padding: clamp(10px, 1vw, 16px) clamp(16px, 1.2vw, 20px);
+  box-shadow:
+    0 8px 0 #0f1116,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+.previewHint {
+  margin: 0 0 6px;
+  color: #2f3445;
+  font-size: clamp(13px, 0.95vw, 16px);
+  font-weight: 700;
+}
+
+.previewStatus {
+  margin: 0 0 8px;
+  color: #3b4151;
+  font-size: clamp(13px, 0.95vw, 17px);
+  line-height: 1.35;
+}
+
+.audioControl {
+  width: 100%;
+  min-height: 44px;
+}
+
+.notes {
+  position: absolute;
+  inset: 0;
+}
+
+.note {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.97);
+  font-size: clamp(40px, 2.9vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.76);
+  animation: floatNote 3.8s ease-in-out infinite;
+}
+
+.noteOne {
+  top: 82px;
+  right: 160px;
+}
+
+.noteTwo {
+  top: 134px;
+  right: 56px;
+  animation-delay: -1.05s;
+}
+
+.noteThree {
+  top: 282px;
+  right: 32px;
+  animation-delay: -1.7s;
+}
+
+.noteFour {
+  top: 254px;
+  right: 146px;
+  animation-delay: -2.25s;
+}
+
+.catCard {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+}
+
+.catVideo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: contrast(1.2) brightness(1.14);
+}
+
+.catTopLeft {
+  left: 0;
+  top: clamp(128px, 16.6vh, 214px);
+  width: clamp(280px, 21vw, 416px);
+}
+
+.catTopRight {
+  right: 8px;
+  top: clamp(44px, 6.8vh, 96px);
+  width: clamp(212px, 16vw, 316px);
+}
+
+.catBottomLeft {
+  right: 6px;
+  top: clamp(316px, 42.5vh, 516px);
+  width: clamp(238px, 18vw, 350px);
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navButton {
+  min-width: clamp(164px, 11.6vw, 250px);
+  min-height: clamp(86px, 9.8vh, 128px);
+  padding: clamp(12px, 1vw, 16px) clamp(18px, 1.6vw, 28px);
+  font-size: clamp(62px, 3.8vw, 94px);
+  text-transform: lowercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navIcon {
+  width: clamp(20px, 1.2vw, 28px);
+  height: clamp(20px, 1.2vw, 28px);
+}
+
+.stepHint {
+  margin: 0;
+  text-align: right;
+  color: rgba(228, 233, 244, 0.72);
+  font-size: clamp(13px, 0.95vw, 19px);
+}
+
+.historyTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(to right, rgba(213, 220, 234, 0.45) 0 90px, transparent 90px 124px);
+  opacity: 0.78;
+}
+
+@keyframes floatNote {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1500px) {
+  .contentGrid {
+    grid-template-columns: clamp(220px, 18.4vw, 330px) minmax(560px, 1fr) clamp(220px, 18.4vw, 330px);
+  }
+
+  .styleCard {
+    min-height: clamp(126px, 13.8vh, 176px);
+  }
+
+  .catTopLeft {
+    width: clamp(250px, 20vw, 348px);
+  }
+
+  .catTopRight,
+  .catBottomLeft {
+    width: clamp(208px, 17vw, 296px);
+  }
+}
+
+@media (max-width: 1050px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+    min-height: auto;
+  }
+
+  .leftRail,
+  .rightRail {
+    min-height: 250px;
+  }
+
+  .leftRail {
+    order: 1;
+  }
+
+  .mainColumn {
+    order: 2;
+  }
+
+  .rightRail {
+    order: 3;
+  }
+
+  .catTopLeft {
+    left: 0;
+    top: 0;
+    width: min(58vw, 328px);
+  }
+
+  .catTopRight {
+    right: 4px;
+    top: 0;
+    width: min(45vw, 262px);
+  }
+
+  .catBottomLeft {
+    right: 4px;
+    top: 114px;
+    width: min(46vw, 282px);
+  }
+
+  .noteOne {
+    top: 12px;
+    right: 140px;
+  }
+
+  .noteTwo {
+    top: 24px;
+    right: 36px;
+  }
+
+  .noteThree {
+    top: 132px;
+    right: 34px;
+  }
+
+  .noteFour {
+    top: 120px;
+    right: 130px;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    min-height: auto;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 12px;
+  }
+
+  .topRow {
+    gap: 10px;
+  }
+
+  .paperTitle {
+    width: min(76vw, 428px);
+    min-height: 74px;
+    font-size: clamp(32px, 8vw, 52px);
+  }
+
+  .switchButton {
+    min-width: 112px;
+    min-height: 72px;
+    font-size: clamp(38px, 9.6vw, 54px);
+  }
+
+  .styleCard {
+    min-height: 118px;
+    padding: 14px 16px;
+  }
+
+  .styleName {
+    font-size: clamp(22px, 5vw, 30px);
+  }
+
+  .styleDescription {
+    font-size: 13px;
+  }
+
+  .styleMeta {
+    font-size: 12px;
+  }
+
+  .navButton {
+    min-width: clamp(118px, 30vw, 170px);
+    min-height: 78px;
+    font-size: clamp(42px, 10.8vw, 60px);
+  }
+
+  .stepHint {
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .historyTrack {
+    height: 6px;
+    background: repeating-linear-gradient(to right, rgba(213, 220, 234, 0.45) 0 54px, transparent 54px 72px);
+  }
+}

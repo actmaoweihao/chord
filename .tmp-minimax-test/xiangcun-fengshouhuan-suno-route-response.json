@@ -1,0 +1,38 @@
+{
+  "httpStatus": 200,
+  "elapsedSec": 81.4,
+  "data": {
+    "provider": "suno-upload-cover",
+    "usedRealApi": true,
+    "taskId": "70416bc67b766729cf8f0785efcc25dd",
+    "status": "SUCCESS",
+    "inputSummary": {
+      "lyricsLength": 35,
+      "drumCount": 0,
+      "melodyDurationSec": 59.98,
+      "uploadUrl": "https://music.cn-nb1.rains3.com/xiaobai-create/suno-cover/input/1777012703500-melody-reference.mp3",
+      "style": "Mandarin vocal, country folk pop, warm acoustic band, preserve original melody contour and rhythm",
+      "pollAttempts": 5
+    },
+    "tracks": [
+      {
+        "id": "e571fd7b-1dd0-47c9-8ab5-bcfddf830c29",
+        "style": "Mandarin vocal, country folk pop, warm acoustic band, preserve original melody contour and rhythm",
+        "title": "LyricsCover-1777012705295",
+        "lyricsExcerpt": "灯塔守着远方岸，\n潮声写了好多晚。\n我把名字写进伴，\n副歌一响就勇敢。",
+        "melodyConcept": "Suno upload-cover：以输入音频为旋律参考，将用户歌词生成为演唱版本。",
+        "arrangement": "model=chirp-crow",
+        "audioPreviewUrl": "https://tempfile.aiquickdraw.com/r/c8fe647ac8004504b6a413b60d93a981.mp3"
+      },
+      {
+        "id": "4133af4b-1b20-4568-beb1-67b7dcf27585",
+        "style": "Mandarin vocal, country folk pop, warm acoustic band, preserve original melody contour and rhythm",
+        "title": "LyricsCover-1777012705295",
+        "lyricsExcerpt": "灯塔守着远方岸，\n潮声写了好多晚。\n我把名字写进伴，\n副歌一响就勇敢。",
+        "melodyConcept": "Suno upload-cover：以输入音频为旋律参考，将用户歌词生成为演唱版本。",
+        "arrangement": "model=chirp-crow",
+        "audioPreviewUrl": "https://tempfile.aiquickdraw.com/r/bfbc331736e14c58a6169cf211d5d6e1.mp3"
+      }
+    ]
+  }
+}

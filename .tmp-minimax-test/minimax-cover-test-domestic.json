@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "endpoint": "https://api.minimaxi.com/v1/music_generation",
+  "elapsedSec": 125.5,
+  "trace_id": "063a33a7256b2217fe2e04d1332cae99",
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  },
+  "inputPath": "D:\\2026hackson\\chord\\public\\晴天简化.MP3",
+  "outputPath": "D:\\2026hackson\\chord\\.tmp-minimax-test\\minimax-cover-test-domestic.mp3",
+  "outputBytes": 3742709,
+  "prompt": "Mandarin vocal cover. Preserve the exact input melody, pitch contour, rhythm, timing, tempo, and phrase boundaries. Do not compose a new melody. Fit the provided lyrics to the reference melody as closely as possible.",
+  "lyricsLength": 139
+}

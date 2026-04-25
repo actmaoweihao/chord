@@ -1,0 +1,765 @@
+/* 架子鼓入门页面样式 */
+.drumTutorialPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  color: white;
+}
+
+.drumHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.backBtn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.backBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.drumHeader h1 {
+  color: white;
+  text-align: center;
+  margin: 0;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.controlPanel {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.bpmControl {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bpmControl label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.bpmControl input {
+  width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.bpmControl input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.playBtn {
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.playBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.playBtn.playing {
+  background: linear-gradient(45deg, #ff4757, #c44569);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.presetSelection {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  flex-wrap: nowrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* 小节信息区域样式 */
+.measureInfo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.measureInfo h3 {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.presetGroup {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex: 1;
+  min-width: 200px;
+}
+
+.presetGroup h3 {
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.3em;
+}
+
+.presetOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 下拉列表样式 */
+.presetSelect {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.presetSelect:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.presetSelect option {
+  background: #667eea;
+  color: white;
+  padding: 10px;
+}
+
+.presetSelect option:hover {
+  background: #764ba2;
+}
+
+.presetBtn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.presetBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.presetBtn.selected {
+  background: linear-gradient(45deg, #a8edea, #fed6e3);
+  color: #333;
+  font-weight: bold;
+}
+
+.columnsContainer {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.columns {
+  display: flex;
+  gap: 3px;
+  position: relative;
+  justify-content: center;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 39px; /* 放大30% */
+  position: relative;
+}
+
+.column.active {
+  position: relative;
+}
+/* 黄色框样式 - 恢复原来的样子，层级在三行图形下方 */
+.column.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -4px;
+  right: -4px;
+  height: 100%;
+  background-color: rgba(255, 215, 0, 0.7);
+  border-radius: 5px;
+  z-index: -1;
+}
+
+/* 节拍器样式 */
+.metronome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.strongBeat {
+  width: 31px;
+  height: 31px;
+  background-color: white;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #667eea;
+  font-size: 14px;
+}
+
+.weakBeat {
+  width: 31px;
+  height: 31px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 14px;
+}
+
+/* 空指示器样式 */
+.emptyIndicator {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+/* Hat部分样式 */
+.hat-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.hat-indicator {
+  width: 39px;
+  height: 39px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hat-indicator.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Drum部分样式 */
+.drum-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.snare-indicator {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.kick-indicator {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* 自动推进区样式 */
+.auto-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.auto-indicator {
+  width: 39px;
+  height: 39px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.auto-indicator.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 用户操作区样式 */
+.userSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.userSnare {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  z-index: 2;
+}
+
+.userSnare.hit {
+  background-color: #4ecdc4;
+  color: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.8);
+  border: 2px solid white;
+}
+
+.userKick {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  z-index: 2;
+}
+
+.userKick.hit {
+  background-color: #ff4757;
+  color: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(255, 71, 87, 0.8);
+  border: 2px solid white;
+}
+
+/* 击中效果动画 - 增强版 */
+@keyframes hitEffect {
+  0% { transform: scale(1); background-color: #ff6b6b; box-shadow: 0 0 0 rgba(255, 71, 87, 0); }
+  50% { transform: scale(1.6); background-color: #ff4757; box-shadow: 0 0 30px rgba(255, 71, 87, 1); }
+  100% { transform: scale(1.2); background-color: #ff6b6b; box-shadow: 0 0 20px rgba(255, 71, 87, 0.8); }
+}
+
+.hitEffect {
+  animation: hitEffect 0.5s ease;
+  animation-fill-mode: forwards;
+  z-index: 3;
+}
+
+/* 说明部分样式 */
+.instruction {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.instruction h3 {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.instruction p {
+  margin-bottom: 5px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.instruction strong {
+  color: #ffd700;
+}
+
+/* 小节编号显示样式 */
+.measureDisplay {
+  position: relative;
+  text-align: center;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 12px 24px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.specialMeasure {
+  background: linear-gradient(45deg, #ff6b6b, #ffd700);
+  animation: specialGlow 2s infinite;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+}
+
+.specialMeasure::after {
+  content: '加花小节';
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 215, 0, 0.9);
+  color: #333;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+@keyframes specialGlow {
+  0% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(255, 107, 107, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.4); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .drumHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .controlPanel {
+    flex-direction: column;
+  }
+
+  .presetSelection {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .presetGroup {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .columnsContainer {
+    padding: 10px;
+  }
+
+  .column {
+    min-width: 35px; /* 保持响应式设计中的最小宽度 */
+  }
+
+  .measureDisplay {
+    margin-bottom: 15px;
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+
+  .specialMeasure::after {
+    font-size: 10px;
+    top: -20px;
+  }
+}
+
+/* 歌曲播放卡片样式 */
+.songPlayerCard {
+  margin: 30px auto;
+  max-width: 600px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 25px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.songInfo {
+  text-align: center;
+}
+
+.songInfo h3 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.songInfo p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.songControls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.songPlayBtn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  border: none;
+  color: white;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.songPlayBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+}
+
+.songPlayBtn:active {
+  transform: translateY(0);
+}
+
+.songPlayBtn.songPlaying {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.songPlayBtn.songPlaying:hover {
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.6);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.volumeControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.volumeIcon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.volumeSlider {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.volumeSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.volumeSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.volumeSlider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.volumeValue {
+  font-size: 13px;
+  color: white;
+  min-width: 40px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.songTip {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .songPlayerCard {
+    margin: 20px 10px;
+    padding: 20px;
+  }
+  
+  .songInfo h3 {
+    font-size: 20px;
+  }
+  
+  .songPlayBtn {
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+  
+  .volumeControl {
+    max-width: 250px;
+    padding: 8px 12px;
+  }
+  
+  .volumeIcon {
+    font-size: 18px;
+  }
+  
+  .volumeValue {
+    font-size: 12px;
+    min-width: 35px;
+  }
+  
+  .songTip {
+    font-size: 12px;
+  }
+}

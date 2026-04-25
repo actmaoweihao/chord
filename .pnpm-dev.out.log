@@ -1,0 +1,27 @@
+
+> my-v0-project@0.1.0 dev E:\66666666666666\chord
+> next dev "--port" "3000"
+
+  ▲ Next.js 14.2.16
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1873ms (483 modules)
+ GET /app 404 in 1980ms
+ ○ Compiling /xiaobai-create/beat-definition ...
+ ✓ Compiled /xiaobai-create/beat-definition in 528ms (552 modules)
+ GET /xiaobai-create/beat-definition 200 in 647ms
+ ✓ Compiled /api/xiaobai-create/drum-mapping in 210ms (297 modules)
+ POST /api/xiaobai-create/drum-mapping 200 in 258ms
+ ✓ Compiled /xiaobai-create/drum-audio in 198ms (584 modules)
+ ✓ Compiled in 421ms (584 modules)
+ ✓ Compiled in 193ms (292 modules)
+ ✓ Compiled /app in 62ms (309 modules)
+ GET /app 200 in 89ms
+ ✓ Compiled in 182ms (290 modules)
+ ✓ Compiled in 165ms (290 modules)
+ POST /api/xiaobai-create/drum-mapping 200 in 14ms
+ ✓ Compiled in 277ms (290 modules)
+ ✓ Compiled in 185ms (290 modules)

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>One Band · Nebula</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000208;
+  font-family: 'SF Pro Display', 'Helvetica Neue', 'PingFang SC', Arial, sans-serif;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+/* ── Headline ── */
+#headline {
+  position: fixed; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20; text-align: center; opacity: 0;
+  pointer-events: none; white-space: nowrap;
+}
+#headline .main {
+  display: block;
+  font-size: clamp(38px, 7vw, 88px);
+  font-weight: 100;
+  letter-spacing: 0.45em;
+  color: #fff;
+  text-shadow:
+    0 0 25px rgba(140,200,255,0.95),
+    0 0 60px rgba(80,160,255,0.55),
+    0 0 120px rgba(40,100,220,0.3);
+}
+#headline .sub {
+  display: block; margin-top: 14px;
+  font-size: clamp(9px, 1.1vw, 12px);
+  font-weight: 300; letter-spacing: 0.75em;
+  color: rgba(140,200,255,0.45);
+  text-transform: uppercase;
+}
+
+/* ── Cursor ── */
+#cur {
+  position: fixed; width: 6px; height: 6px;
+  background: rgba(160,215,255,0.95); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 8px rgba(140,200,255,0.9), 0 0 22px rgba(100,170,255,0.4);
+}
+#cur-ring {
+  position: fixed; width: 28px; height: 28px;
+  border: 1px solid rgba(140,200,255,0.22); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+}
+
+/* ── Sound btn ── */
+#snd {
+  position: fixed; bottom: 26px; right: 26px; z-index: 200;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(80,140,255,0.2); border-radius: 50%;
+  background: rgba(4,12,30,0.65); backdrop-filter: blur(12px);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: rgba(120,180,255,0.45); font-size: 13px;
+  transition: all 0.3s; outline: none;
+}
+#snd:hover, #snd.on { border-color: rgba(100,170,255,0.45); color: rgba(160,210,255,0.9); }
+
+/* ── Bubbles ── */
+#bubbles { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.bub {
+  position: absolute; max-width: 260px;
+  padding: 10px 16px; font-size: 12px; font-weight: 300;
+  letter-spacing: 0.07em; line-height: 1.7;
+  color: rgba(190,225,255,0.9);
+  background: rgba(8,25,55,0.72);
+  border: 1px solid rgba(80,160,255,0.18);
+  border-radius: 16px 16px 16px 4px;
+  backdrop-filter: blur(18px); opacity: 0;
+}
+
+/* ── Hint ── */
+#hint {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  z-index: 50; font-size: 10px; letter-spacing: 0.4em;
+  color: rgba(100,160,255,0.2); opacity: 0;
+  pointer-events: none; white-space: nowrap; text-transform: uppercase;
+}
+
+/* ── Ripple ── */
+.ripple {
+  position: fixed; border-radius: 50%;
+  border: 1px solid rgba(100,180,255,0.4);
+  pointer-events: none; z-index: 18;
+  transform: translate(-50%,-50%) scale(0);
+  width: 50px; height: 50px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="headline">
+  <span class="main">One Band</span>
+  <span class="sub">Connect · Create · Collaborate</span>
+</div>
+
+<div id="hint">点击探索 · Click anywhere</div>
+<div id="bubbles"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<button id="snd" aria-label="Toggle sound">♩</button>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  ONE BAND · Nebula
+//  Phase flow:  vortex (0s) → ring expands (0-3s)
+//               → converge (3-5s) → idle
+// ══════════════════════════════════════════════════════
+
+const canvas = document.getElementById('canvas');
+const ctx    = canvas.getContext('2d');
+const DPR    = Math.min(window.devicePixelRatio || 1, 2);
+
+let VW, VH;
+function resize() {
+  VW = window.innerWidth;  VH = window.innerHeight;
+  canvas.width  = VW * DPR; canvas.height = VH * DPR;
+  canvas.style.width = VW+'px'; canvas.style.height = VH+'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resize();
+window.addEventListener('resize', () => { resize(); buildParticles(); });
+
+// ── Palette (cold blue / cyan / white) ───────────────
+const PAL = [
+  [120,200,255],[80,170,240],[160,225,255],[200,235,255],
+  [255,255,255],[60,130,220],[100,210,232],[145,195,255],
+];
+
+// ── State ────────────────────────────────────────────
+let PHASE = 'vortex';
+let convergeStarted = false;
+let startMs = 0;
+
+// ring animation
+let ringR = 0, ringAlpha = 0;
+const RING_MS = 3000;
+
+// gyro/mouse parallax nudge (applied to vortex angles)
+const nudge = { x: 0, y: 0, tx: 0, ty: 0 };
+
+// ── Particle count ───────────────────────────────────
+const N = window.innerWidth < 600 ? 1200 : 2600;
+let particles = [];
+
+// ── Star class ───────────────────────────────────────
+class Star {
+  constructor() { this.boot(); }
+
+  boot() {
+    const maxR = Math.min(VW, VH) * 0.46;
+    // Mix: 35% galaxy band, 65% scattered disc
+    if (Math.random() < 0.35) {
+      // band along horizontal axis
+      this.baseR = Math.random() * maxR;
+      this.angle = (Math.random() - 0.5) * Math.PI * 0.28
+                 + (Math.random() < 0.5 ? 0 : Math.PI);
+    } else {
+      this.baseR = Math.pow(Math.random(), 0.55) * maxR;
+      this.angle = Math.random() * Math.PI * 2;
+    }
+
+    // Differential rotation: inner faster, some retrograde
+    const norm = this.baseR / maxR;
+    this.angVel = (0.007 + (1 - norm) * 0.020)
+                * (Math.random() * 0.5 + 0.75)
+                * (Math.random() < 0.06 ? -1 : 1);
+
+    // Float oscillation — two independent layers
+    this.fa1 = Math.random() * 35 + 14;   // amplitude px
+    this.ff1 = Math.random() * 0.011 + 0.003;
+    this.fp1 = Math.random() * Math.PI * 2;
+
+    this.fa2 = Math.random() * 14 + 5;
+    this.ff2 = Math.random() * 0.038 + 0.018;
+    this.fp2 = Math.random() * Math.PI * 2;
+
+    // Drift layer (very slow large wave)
+    this.fa3 = Math.random() * 18 + 6;
+    this.ff3 = Math.random() * 0.004 + 0.001;
+    this.fp3 = Math.random() * Math.PI * 2;
+
+    // Visual
+    const big = Math.random() < 0.04;
+    this.r    = big ? Math.random() * 3.5 + 1.8 : Math.random() * 1.5 + 0.2;
+    const c   = PAL[Math.floor(Math.random() * PAL.length)];
+    this.cr = c[0]; this.cg = c[1]; this.cb = c[2];
+    this.glow  = this.r * (Math.random() * 4 + 2.5);
+    this.aBase = Math.random() * 0.65 + 0.3;
+    this.alpha = this.aBase;
+    this.twS   = Math.random() * 0.018 + 0.005;
+    this.twP   = Math.random() * Math.PI * 2;
+
+    this.x  = VW / 2 + Math.cos(this.angle) * this.baseR;
+    this.y  = VH / 2 + Math.sin(this.angle) * this.baseR * 0.52;
+
+    // Converge state
+    this.conv = false;
+    this.tx   = 0; this.ty = 0;
+
+    // For scatter-out on converge
+    this.scatterV = { x: 0, y: 0 };
+  }
+
+  update(dt, t) {
+    this.twP += this.twS * dt;
+    const tw = Math.sin(this.twP) * 0.15 + 0.85;
+
+    if (PHASE === 'vortex') {
+      // Rotate
+      this.angle += (this.angVel + nudge.x) * dt;
+
+      // Three-layer float
+      const f = Math.sin(this.fp1 + t * this.ff1) * this.fa1
+              + Math.cos(this.fp2 + t * this.ff2) * this.fa2
+              + Math.sin(this.fp3 + t * this.ff3) * this.fa3;
+
+      // Ring ripple: outward push as shockwave passes
+      let push = 0;
+      if (ringR > 0) {
+        const d = Math.abs(this.baseR - ringR);
+        if (d < 80) push = (1 - d / 80) * 32 * Math.sin(t * 4 + this.fp1);
+      }
+
+      const r = Math.max(5, this.baseR + f + push);
+      this.x = VW / 2 + Math.cos(this.angle) * r;
+      this.y = VH / 2 + Math.sin(this.angle) * r * 0.52;
+      this.alpha = this.aBase * tw;
+
+    } else if (PHASE === 'converge') {
+      if (this.conv) {
+        // Rush to text position — accelerating lerp
+        const dx = this.tx - this.x, dy = this.ty - this.y;
+        const spd = 0.14 * dt;
+        this.x += dx * spd;
+        this.y += dy * spd;
+        this.alpha = Math.max(0.08, this.alpha - 0.0025 * dt);
+      } else {
+        // Scatter outward while converging particles rush in
+        const convT = t - 3;
+        this.angle += this.angVel * 0.35 * dt;
+        const r = Math.min(this.baseR * (1 + convT * 0.12), Math.min(VW, VH));
+        this.x = VW / 2 + Math.cos(this.angle) * r;
+        this.y = VH / 2 + Math.sin(this.angle) * r * 0.52;
+        this.alpha = Math.max(0, this.aBase * tw - convT * 0.18);
+      }
+
+    } else if (PHASE === 'idle') {
+      if (!this.conv) {
+        this.alpha = Math.max(0, this.alpha - 0.005 * dt);
+      } else {
+        // Gentle pulse glow near text
+        this.alpha = Math.max(0.06, Math.min(this.aBase * 0.45, this.alpha));
+      }
+    }
+  }
+
+  draw() {
+    if (this.alpha < 0.012) return;
+    ctx.save();
+    ctx.shadowBlur  = this.glow * 2.4;
+    ctx.shadowColor = `rgba(${this.cr},${this.cg},${this.cb},${Math.min(this.alpha * 0.6, 0.8)})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.cr},${this.cg},${this.cb},${this.alpha})`;
+    ctx.fill();
+    // halo for large stars
+    if (this.r > 1.5) {
+      const g = ctx.createRadialGradient(this.x, this.y, this.r, this.x, this.y, this.r * 4.2);
+      g.addColorStop(0, `rgba(${this.cr},${this.cg},${this.cb},${this.alpha * 0.22})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r * 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function buildParticles() {
+  particles = [];
+  for (let i = 0; i < N; i++) particles.push(new Star());
+}
+buildParticles();
+
+// ── Background ───────────────────────────────────────
+function drawBG() {
+  ctx.fillStyle = '#000208';
+  ctx.fillRect(0, 0, VW, VH);
+
+  const cg = ctx.createRadialGradient(VW/2, VH/2, 0, VW/2, VH/2, VW * 0.6);
+  cg.addColorStop(0,   'rgba(10,35,80,0.20)');
+  cg.addColorStop(0.5, 'rgba(4,15,50,0.10)');
+  cg.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = cg;
+  ctx.fillRect(0, 0, VW, VH);
+}
+
+// ── Expanding ring ───────────────────────────────────
+function drawRing(elapsedMs) {
+  if (elapsedMs <= 0) return;
+  const progress = Math.min(elapsedMs / RING_MS, 1);
+  const maxR     = Math.sqrt(VW * VW + VH * VH) * 0.65;
+
+  ringR     = progress * maxR;
+  // Fade in fast, hold, fade out near end
+  ringAlpha = progress < 0.15 ? progress / 0.15
+            : progress < 0.75 ? 1
+            : (1 - progress) / 0.25;
+  ringAlpha = Math.max(0, Math.min(1, ringAlpha));
+
+  if (ringAlpha < 0.01) return;
+
+  // Three concentric rings — main + inner glow + outer ghost
+  const rings = [
+    { scale: 1.00, a: 0.55, w: 1.8, blur: 28 },
+    { scale: 0.96, a: 0.22, w: 1.0, blur: 12 },
+    { scale: 1.04, a: 0.10, w: 1.0, blur:  6 },
+  ];
+  rings.forEach(({ scale, a, w, blur }) => {
+    const r = ringR * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(VW / 2, VH / 2, r, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(110,195,255,${ringAlpha * a})`;
+    ctx.lineWidth   = w;
+    ctx.shadowBlur  = blur;
+    ctx.shadowColor = `rgba(80,170,255,${ringAlpha * a * 0.8})`;
+    ctx.stroke();
+    ctx.restore();
+  });
+}
+
+// ── Text pixel sampling ──────────────────────────────
+function sampleText() {
+  const off = document.createElement('canvas');
+  off.width = VW; off.height = VH;
+  const oc  = off.getContext('2d');
+  const fs  = Math.min(82, VW * 0.10);
+  oc.font   = `100 ${fs}px 'SF Pro Display','Helvetica Neue',sans-serif`;
+  oc.fillStyle    = '#fff';
+  oc.textAlign    = 'center';
+  oc.textBaseline = 'middle';
+  oc.fillText('One Band', VW / 2, VH / 2);
+  const id  = oc.getImageData(0, 0, VW, VH).data;
+  const pts = [];
+  const step = 5;
+  for (let y = 0; y < VH; y += step)
+    for (let x = 0; x < VW; x += step)
+      if (id[(y * VW + x) * 4 + 3] > 100)
+        pts.push({ x, y });
+  return pts;
+}
+
+function launchConverge() {
+  if (convergeStarted) return;
+  convergeStarted = true;
+  PHASE = 'converge';
+
+  const pts = sampleText();
+  const cap = Math.min(pts.length, Math.floor(N * 0.48));
+  for (let i = 0; i < cap; i++) {
+    const p = particles[i];
+    p.conv  = true;
+    const t = pts[i % pts.length];
+    p.tx    = t.x + (Math.random() - 0.5) * 3.5;
+    p.ty    = t.y + (Math.random() - 0.5) * 3.5;
+  }
+
+  // Reveal text headline after particles land (~1.7s)
+  setTimeout(() => {
+    gsap.to('#headline', { opacity: 1, duration: 1.8, ease: 'power2.inOut' });
+    gsap.to('#hint',     { opacity: 1, duration: 1.5, delay: 0.9, ease: 'power2.inOut' });
+  }, 1700);
+
+  // Transition to idle
+  setTimeout(() => { PHASE = 'idle'; }, 3600);
+}
+
+// ── Render loop ──────────────────────────────────────
+let lastT = 0;
+function loop(ts) {
+  requestAnimationFrame(loop);
+  const dt      = Math.min((ts - lastT) / 16.667, 3.5);
+  lastT         = ts;
+  const elapsed = ts - startMs;
+  const t       = elapsed / 1000;
+
+  // smooth nudge
+  nudge.x += (nudge.tx - nudge.x) * 0.07;
+  nudge.y += (nudge.ty - nudge.y) * 0.07;
+
+  drawBG();
+  drawRing(elapsed);
+
+  particles.forEach(p => { p.update(dt, t); p.draw(); });
+
+  // Phase gate: vortex → converge at 3 s
+  if (PHASE === 'vortex' && elapsed >= RING_MS) launchConverge();
+}
+
+startMs = performance.now();
+requestAnimationFrame(loop);
+
+// ── Audio ─────────────────────────────────────────────
+let audioCtx, masterGain, soundEnabled = false;
+
+function initAudio() {
+  if (audioCtx) {
+    masterGain.gain.linearRampToValueAtTime(0.07, audioCtx.currentTime + 2);
+    return;
+  }
+  try {
+    audioCtx   = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.07, audioCtx.currentTime + 5);
+    masterGain.connect(audioCtx.destination);
+
+    // Convolution reverb
+    const conv = audioCtx.createConvolver();
+    const len  = audioCtx.sampleRate * 3.5;
+    const ir   = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < len; i++)
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+    }
+    conv.buffer = ir;
+    conv.connect(masterGain);
+
+    // Drone + shimmer layers
+    [[41.2,0.38],[55,0.30],[82.4,0.22],[110,0.13],[220,0.06],[528,0.04]].forEach(([f,v]) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f; o.type = 'sine'; g.gain.value = v;
+      o.connect(g); g.connect(conv); o.start();
+    });
+  } catch (e) {}
+}
+
+function playClick() {
+  if (!audioCtx || !soundEnabled) return;
+  try {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    const t = audioCtx.currentTime;
+    o.connect(g); g.connect(masterGain);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(1100, t);
+    o.frequency.exponentialRampToValueAtTime(280, t + 0.45);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    o.start(t); o.stop(t + 0.6);
+  } catch (e) {}
+}
+
+const sndBtn = document.getElementById('snd');
+sndBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  soundEnabled = !soundEnabled;
+  sndBtn.textContent = soundEnabled ? '♪' : '♩';
+  sndBtn.classList.toggle('on', soundEnabled);
+  if (soundEnabled) initAudio();
+  else if (masterGain) masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.2);
+});
+
+// ── Gyroscope / mouse parallax ────────────────────────
+window.addEventListener('deviceorientation', e => {
+  if (e.gamma != null) {
+    nudge.tx = (e.gamma / 90) * 0.010;
+    nudge.ty = (e.beta  / 90) * 0.006;
+  }
+});
+
+window.addEventListener('mousemove', e => {
+  nudge.tx = ((e.clientX / VW) - 0.5) * 0.014;
+  nudge.ty = ((e.clientY / VH) - 0.5) * 0.008;
+  document.getElementById('cur').style.left = e.clientX + 'px';
+  document.getElementById('cur').style.top  = e.clientY + 'px';
+  gsap.to('#cur-ring', { left: e.clientX, top: e.clientY, duration: 0.15, ease: 'power2.out' });
+});
+
+// ── Conversation system ───────────────────────────────
+const LINES = [
+  'One Band — 连接每一位创作者。',
+  '音乐，是我们共同的语言。',
+  '每一颗星都有自己的节奏。',
+  '创作不孤独，因为我们在一起。',
+  '你的下一个合伙人，就在星云里。',
+  'Band 正在组建中…',
+  '在这里，信号从不断线。',
+];
+let lineIdx = 0;
+const bubLayer = document.getElementById('bubbles');
+
+function spawnBubble(x, y) {
+  const bub = document.createElement('div');
+  bub.className   = 'bub';
+  bub.textContent = LINES[lineIdx++ % LINES.length];
+  bub.style.left  = Math.min(Math.max(x - 130, 12), VW - 278) + 'px';
+  bub.style.top   = Math.min(Math.max(y - 50,  12), VH - 82)  + 'px';
+  bubLayer.appendChild(bub);
+  gsap.to(bub, {
+    opacity: 1, y: 0, duration: 0.45, ease: 'power2.out',
+    onComplete: () => gsap.to(bub, {
+      opacity: 0, y: -13, duration: 1.0, delay: 3.2, ease: 'power2.in',
+      onComplete: () => bub.remove()
+    })
+  });
+  const all = bubLayer.querySelectorAll('.bub');
+  if (all.length > 4) gsap.to(all[0], { opacity: 0, duration: 0.3, onComplete: () => all[0].remove() });
+}
+
+// ── Click / tap ───────────────────────────────────────
+function onTap(cx, cy, tgt) {
+  if (tgt?.closest('#snd')) return;
+  playClick();
+
+  const rip = document.createElement('div');
+  rip.className = 'ripple';
+  rip.style.left = cx + 'px';
+  rip.style.top  = cy + 'px';
+  document.body.appendChild(rip);
+  gsap.to(rip, { scale: 5.5, opacity: 0, duration: 0.85, ease: 'power2.out', onComplete: () => rip.remove() });
+
+  // Disturb nearby particles in vortex
+  if (PHASE === 'vortex') {
+    particles.forEach(p => {
+      const dx = p.x - cx, dy = p.y - cy;
+      const d  = Math.sqrt(dx * dx + dy * dy);
+      if (d < 130) {
+        const f = (1 - d / 130) * 0.10;
+        p.angle  += f;
+        p.baseR   = Math.max(5, p.baseR + f * 60);
+        setTimeout(() => { p.baseR -= f * 60; }, 500);
+      }
+    });
+  }
+
+  if (PHASE === 'converge' || PHASE === 'idle') spawnBubble(cx, cy);
+}
+
+window.addEventListener('click',      e => onTap(e.clientX, e.clientY, e.target));
+window.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  onTap(t.clientX, t.clientY, e.target);
+}, { passive: true });
+
+console.log('%c✦  ONE BAND  ✦', 'color:#8ec5fc;font-size:15px;letter-spacing:6px;font-weight:200;');
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+﻿{
+    "provider":  "suno-upload-cover",
+    "usedRealApi":  true,
+    "taskId":  "0970f3469c3376a7855c9dd8f1e1207a",
+    "status":  "FIRST_SUCCESS",
+    "inputSummary":  {
+                         "lyricsLength":  34,
+                         "drumCount":  1,
+                         "melodyDurationSec":  30,
+                         "uploadUrl":  "https://music.cn-nb1.rains3.com/xiaobai-create/suno-cover/input/1777046422654-melody-reference.mp3",
+                         "style":  "????, ????, ????, ?????????, ?????",
+                         "pollAttempts":  12
+                     },
+    "tracks":  [
+                   {
+                       "id":  "323a6f5b-54c0-40ce-892a-24260c2cbcf8",
+                       "style":  "????, ????, ????, ?????????, ?????",
+                       "title":  "LyricsCover-1777046423692",
+                       "lyricsExcerpt":  "??????,\n????????\n???????,\n????????",
+                       "melodyConcept":  "Suno upload-coverï¼ä»¥è¾å\u0085¥é³é¢ä¸ºæå¾åèï¼å°ç¨æ·æ­è¯çæä¸ºæ¼å±çæ¬ã",
+                       "arrangement":  "model=chirp-crow",
+                       "audioPreviewUrl":  "https://musicfile.removeai.ai/MzIzYTZmNWItNTRjMC00MGNlLTg5MmEtMjQyNjBjMmNiY2Y4"
+                   },
+                   {
+                       "id":  "5885ca02-37f6-4814-9194-0c76bc0870ce",
+                       "style":  "????, ????, ????, ?????????, ?????",
+                       "title":  "LyricsCover-1777046423692",
+                       "lyricsExcerpt":  "??????,\n????????\n???????,\n????????",
+                       "melodyConcept":  "Suno upload-coverï¼ä»¥è¾å\u0085¥é³é¢ä¸ºæå¾åèï¼å°ç¨æ·æ­è¯çæä¸ºæ¼å±çæ¬ã",
+                       "arrangement":  "model=chirp-crow",
+                       "audioPreviewUrl":  "https://tempfile.aiquickdraw.com/r/576ffd4f2cbb4dde89d0425e32070a25.mp3"
+                   }
+               ]
+}

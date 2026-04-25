@@ -1,0 +1,512 @@
+.page {
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  padding:
+    max(env(safe-area-inset-top), clamp(14px, 1.4vw, 24px))
+    max(env(safe-area-inset-right), clamp(14px, 1.4vw, 24px))
+    max(env(safe-area-inset-bottom), clamp(14px, 1.4vw, 24px))
+    max(env(safe-area-inset-left), clamp(14px, 1.4vw, 24px));
+}
+
+.canvas {
+  position: relative;
+  width: min(1920px, 100%);
+  height: calc(100svh - clamp(28px, 2.8vw, 48px));
+  margin: 0 auto;
+}
+
+.backLink {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(162, 190, 255, 0.4);
+  background: rgba(8, 20, 53, 0.45);
+  color: #dce7ff;
+  text-decoration: none;
+  font-size: clamp(22px, 1.45vw, 30px);
+  line-height: 1;
+}
+
+.backIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.stepTag {
+  position: absolute;
+  top: 14px;
+  right: 2px;
+  z-index: 12;
+  margin: 0;
+  color: rgba(188, 206, 245, 0.82);
+  font-size: clamp(16px, 1.06vw, 22px);
+}
+
+.speechBubble {
+  position: absolute;
+  top: clamp(84px, 10.8vh, 150px);
+  left: clamp(8px, 0.9vw, 20px);
+  z-index: 10;
+  width: min(42vw, 770px);
+  min-height: clamp(96px, 13vh, 182px);
+  padding: clamp(22px, 2.4vw, 40px) clamp(28px, 2.8vw, 56px);
+  border-radius: clamp(30px, 3vw, 54px);
+  border: clamp(4px, 0.5vw, 8px) solid #202124;
+  background: #e9e9eb;
+  color: #202126;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(58px, 4.5vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    0 10px 0 #141519,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.speechBubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid rgba(28, 29, 33, 0.85);
+  transform: translate(4px, 3px) rotate(-0.5deg);
+  pointer-events: none;
+}
+
+.notes {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.note {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(56px, 4.1vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 3px #fff;
+  animation: noteFloat 3.2s ease-in-out infinite;
+}
+
+.noteOne {
+  top: 34%;
+  left: 42%;
+}
+
+.noteTwo {
+  top: 38%;
+  left: 50%;
+  animation-delay: -1.2s;
+}
+
+.noteThree {
+  top: 30%;
+  left: 60%;
+  animation-delay: -0.5s;
+}
+
+.noteFour {
+  top: 44%;
+  left: 58%;
+  animation-delay: -1.7s;
+}
+
+.noteFive {
+  top: 50%;
+  left: 62%;
+  animation-delay: -2.1s;
+}
+
+.catCard {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.catCard::before,
+.catCard::after {
+  content: "";
+  position: absolute;
+  background: #000;
+  pointer-events: none;
+}
+
+.catCard::before {
+  top: -1%;
+  left: -1%;
+  width: 24%;
+  height: 12%;
+}
+
+.catCard::after {
+  right: -1%;
+  bottom: -1%;
+  width: 24%;
+  height: 12%;
+}
+
+.catVideo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: contrast(1.16) brightness(1.14);
+}
+
+.catTopLeft {
+  top: clamp(248px, 34vh, 428px);
+  left: 0;
+  width: clamp(260px, 28vw, 520px);
+}
+
+.catBottomRight {
+  bottom: clamp(90px, 10vh, 162px);
+  left: clamp(28%, 34vw, 41%);
+  width: clamp(380px, 40vw, 720px);
+}
+
+.recordPanel {
+  position: absolute;
+  top: clamp(282px, 36vh, 482px);
+  right: clamp(0px, 0.4vw, 8px);
+  z-index: 9;
+  width: clamp(220px, 23vw, 390px);
+  min-height: clamp(280px, 29vw, 420px);
+  padding: clamp(16px, 2vw, 28px);
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.recordPanelCountdown {
+  justify-content: center;
+}
+
+.micCircle {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(2px, 0.4vh, 8px);
+}
+
+.micIcon,
+.processingIcon {
+  width: clamp(52px, 4.8vw, 84px);
+  height: clamp(52px, 4.8vw, 84px);
+  color: #f48db4;
+}
+
+.micIconPulse {
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+.countdownOnPanel {
+  margin: 0;
+  color: #f6f7fb;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(138px, 14vw, 232px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.timeValue {
+  margin: 0;
+  color: #f8a2be;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(52px, 5.4vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.panelHint {
+  margin: 2px 0 0;
+  text-align: center;
+  color: rgba(196, 214, 255, 0.86);
+  font-size: clamp(12px, 0.88vw, 15px);
+  line-height: 1.42;
+}
+
+.fileName {
+  margin: 0;
+  color: rgba(149, 222, 255, 0.9);
+  font-size: clamp(11px, 0.78vw, 13px);
+}
+
+.utilityRow {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 2.4vh, 44px);
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 14px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(8, 16, 44, 0.7);
+  border: 1px solid rgba(102, 132, 203, 0.42);
+}
+
+.utilityButton {
+  border: 1px solid rgba(129, 162, 236, 0.56);
+  background: rgba(16, 35, 84, 0.72);
+  color: rgba(224, 236, 255, 0.96);
+  font-size: clamp(11px, 0.8vw, 14px);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.utilityButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.utilityIcon {
+  width: 13px;
+  height: 13px;
+}
+
+.paperButton {
+  position: absolute;
+  z-index: 11;
+  width: clamp(150px, 15vw, 288px);
+  height: clamp(90px, 12vh, 176px);
+  border: clamp(4px, 0.5vw, 8px) solid #202124;
+  border-radius: clamp(24px, 2.6vw, 48px);
+  background: #ececee;
+  color: #1d1e23;
+  font-family: "Comic Sans MS", "Marker Felt", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+  font-size: clamp(56px, 4.4vw, 90px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
+  box-shadow:
+    0 10px 0 #141519,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.58);
+  cursor: pointer;
+}
+
+.paperButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(27, 28, 32, 0.85);
+  border-radius: inherit;
+  transform: translate(4px, 3px) rotate(-0.5deg);
+  pointer-events: none;
+}
+
+.paperButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.preButton {
+  left: clamp(26px, 2.4vw, 58px);
+  bottom: clamp(16px, 1.8vh, 32px);
+}
+
+.nextButton {
+  right: clamp(10px, 1.4vw, 24px);
+  bottom: clamp(16px, 1.8vh, 32px);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.previewAudio {
+  position: absolute;
+  right: clamp(0px, 0.4vw, 8px);
+  top: clamp(714px, 82vh, 824px);
+  z-index: 8;
+  width: clamp(220px, 23vw, 390px);
+  opacity: 0.74;
+}
+
+.providerTag {
+  position: absolute;
+  right: clamp(0px, 0.4vw, 8px);
+  top: clamp(680px, 78vh, 772px);
+  z-index: 8;
+  margin: 0;
+  color: rgba(165, 218, 255, 0.86);
+  font-size: clamp(11px, 0.8vw, 14px);
+}
+
+@keyframes noteFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@keyframes micPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 1100px) {
+  .canvas {
+    height: auto;
+    min-height: calc(100svh - 24px);
+    padding-bottom: 232px;
+  }
+
+  .speechBubble {
+    width: min(76vw, 620px);
+    font-size: clamp(40px, 7.8vw, 68px);
+  }
+
+  .catTopLeft {
+    top: clamp(260px, 31vh, 430px);
+    width: min(46vw, 410px);
+  }
+
+  .catBottomRight {
+    left: clamp(24%, 26vw, 34%);
+    width: min(54vw, 470px);
+    bottom: 180px;
+  }
+
+  .recordPanel {
+    width: min(34vw, 300px);
+    top: clamp(312px, 42vh, 480px);
+  }
+
+  .utilityRow {
+    width: min(90vw, 640px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .previewAudio,
+  .providerTag {
+    right: 50%;
+    transform: translateX(50%);
+    top: auto;
+    bottom: 102px;
+    width: min(66vw, 360px);
+  }
+
+  .providerTag {
+    bottom: 142px;
+  }
+}
+
+@media (max-width: 780px) {
+  .page {
+    overflow-y: auto;
+  }
+
+  .canvas {
+    padding-bottom: 340px;
+  }
+
+  .backLink {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .stepTag {
+    font-size: 12px;
+  }
+
+  .speechBubble {
+    top: 62px;
+    left: 0;
+    width: min(94vw, 560px);
+    min-height: 74px;
+    font-size: clamp(28px, 7.6vw, 44px);
+  }
+
+  .catTopLeft {
+    top: 178px;
+    left: -8px;
+    width: min(58vw, 310px);
+  }
+
+  .catBottomRight {
+    left: 20%;
+    bottom: 294px;
+    width: min(66vw, 360px);
+  }
+
+  .notes {
+    display: none;
+  }
+
+  .recordPanel {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 136px;
+    transform: translateX(-50%);
+    width: min(90vw, 340px);
+    min-height: 216px;
+  }
+
+  .utilityRow {
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+    width: min(96vw, 500px);
+    border-radius: 14px;
+    padding: 8px;
+  }
+
+  .paperButton {
+    width: min(42vw, 180px);
+    height: 90px;
+    font-size: clamp(38px, 10vw, 54px);
+    bottom: 240px;
+  }
+
+  .preButton {
+    left: 0;
+  }
+
+  .nextButton {
+    right: 0;
+  }
+
+  .previewAudio,
+  .providerTag {
+    display: none;
+  }
+}

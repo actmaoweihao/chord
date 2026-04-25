@@ -1,0 +1,98 @@
+{
+  "submit": {
+    "taskId": "19bbc20ae773fa92c84c4a28f2cc5af3",
+    "raw": {
+      "code": 200,
+      "msg": "success",
+      "data": {
+        "taskId": "19bbc20ae773fa92c84c4a28f2cc5af3"
+      }
+    }
+  },
+  "poll": {
+    "status": "SUCCESS",
+    "errorMessage": "success",
+    "tracks": [
+      {
+        "id": "a60ccda3-e5b4-4a13-83b8-235302d01c87",
+        "audioUrl": "https://tempfile.aiquickdraw.com/r/b5566b2712944c379e735fc93492b4eb.mp3",
+        "streamAudioUrl": "https://musicfile.removeai.ai/YTYwY2NkYTMtZTViNC00YTEzLTgzYjgtMjM1MzAyZDAxYzg3",
+        "title": "FinalLyrics-1777099909100",
+        "tags": "preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel",
+        "duration": 36.36,
+        "modelName": "chirp-crow"
+      },
+      {
+        "id": "8246510c-109e-4c7f-83f7-52546fa71b29",
+        "audioUrl": "https://tempfile.aiquickdraw.com/r/76815c4c183d478a9a5d82f8dd1e80ed.mp3",
+        "streamAudioUrl": "https://musicfile.removeai.ai/ODI0NjUxMGMtMTA5ZS00YzdmLTgzZjctNTI1NDZmYTcxYjI5",
+        "title": "FinalLyrics-1777099909100",
+        "tags": "preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel",
+        "duration": 36.36,
+        "modelName": "chirp-crow"
+      }
+    ],
+    "raw": {
+      "code": 200,
+      "msg": "success",
+      "data": {
+        "taskId": "19bbc20ae773fa92c84c4a28f2cc5af3",
+        "parentMusicId": "",
+        "param": "{\"audioWeight\":0.98,\"callBackUrl\":\"https://example.com/suno-callback\",\"customMode\":true,\"instrumental\":false,\"model\":\"V5\",\"negativeTags\":\"spoken word, rap, unrelated melody, hard genre switch, instrumental only\",\"prompt\":\"???????\\n????????\\n????????\\n????????\",\"style\":\"preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel\",\"styleWeight\":0.28,\"title\":\"FinalLyrics-1777099909100\",\"uploadUrl\":\"https://music.cn-nb1.rains3.com/xiaobai-create/final-lyrics-cover/input/1777099906026-trimmed-reference.mp3\",\"weirdnessConstraint\":0.12}",
+        "response": {
+          "taskId": "19bbc20ae773fa92c84c4a28f2cc5af3",
+          "sunoData": [
+            {
+              "id": "a60ccda3-e5b4-4a13-83b8-235302d01c87",
+              "audioUrl": "https://tempfile.aiquickdraw.com/r/b5566b2712944c379e735fc93492b4eb.mp3",
+              "sourceAudioUrl": "https://cdn1.suno.ai/a60ccda3-e5b4-4a13-83b8-235302d01c87.mp3",
+              "streamAudioUrl": "https://musicfile.removeai.ai/YTYwY2NkYTMtZTViNC00YTEzLTgzYjgtMjM1MzAyZDAxYzg3",
+              "sourceStreamAudioUrl": "https://cdn1.suno.ai/a60ccda3-e5b4-4a13-83b8-235302d01c87.mp3",
+              "imageUrl": "https://musicfile.removeai.ai/YTYwY2NkYTMtZTViNC00YTEzLTgzYjgtMjM1MzAyZDAxYzg3.jpeg",
+              "sourceImageUrl": "https://cdn2.suno.ai/image_a60ccda3-e5b4-4a13-83b8-235302d01c87.jpeg",
+              "prompt": "???????\n????????\n????????\n????????",
+              "modelName": "chirp-crow",
+              "title": "FinalLyrics-1777099909100",
+              "tags": "preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel",
+              "createTime": 1777099963737,
+              "duration": 36.36
+            },
+            {
+              "id": "8246510c-109e-4c7f-83f7-52546fa71b29",
+              "audioUrl": "https://tempfile.aiquickdraw.com/r/76815c4c183d478a9a5d82f8dd1e80ed.mp3",
+              "sourceAudioUrl": "https://cdn1.suno.ai/8246510c-109e-4c7f-83f7-52546fa71b29.mp3",
+              "streamAudioUrl": "https://musicfile.removeai.ai/ODI0NjUxMGMtMTA5ZS00YzdmLTgzZjctNTI1NDZmYTcxYjI5",
+              "sourceStreamAudioUrl": "https://cdn1.suno.ai/8246510c-109e-4c7f-83f7-52546fa71b29.mp3",
+              "imageUrl": "https://musicfile.removeai.ai/ODI0NjUxMGMtMTA5ZS00YzdmLTgzZjctNTI1NDZmYTcxYjI5.jpeg",
+              "sourceImageUrl": "https://cdn2.suno.ai/image_8246510c-109e-4c7f-83f7-52546fa71b29.jpeg",
+              "prompt": "???????\n????????\n????????\n????????",
+              "modelName": "chirp-crow",
+              "title": "FinalLyrics-1777099909100",
+              "tags": "preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel",
+              "createTime": 1777099963737,
+              "duration": 36.36
+            }
+          ]
+        },
+        "status": "SUCCESS",
+        "type": "chirp-crow",
+        "operationType": "upload_cover",
+        "errorCode": null,
+        "errorMessage": null,
+        "createTime": 1777099909000
+      }
+    },
+    "attempts": 10,
+    "timedOut": false
+  },
+  "selectedTrack": {
+    "id": "a60ccda3-e5b4-4a13-83b8-235302d01c87",
+    "audioUrl": "https://tempfile.aiquickdraw.com/r/b5566b2712944c379e735fc93492b4eb.mp3",
+    "streamAudioUrl": "https://musicfile.removeai.ai/YTYwY2NkYTMtZTViNC00YTEzLTgzYjgtMjM1MzAyZDAxYzg3",
+    "title": "FinalLyrics-1777099909100",
+    "tags": "preserve the original DJ instrumental exactly as much as possible, keep the same melody contour, chord movement, rhythm, arrangement and genre style, add clear sung Mandarin lead vocals only, female pop vocal, cute bright playful expression, no spoken word, no rap, no genre change, no melody rewrite, no arrangement rebuild, high fidelity reference guided vocal overdub feel",
+    "duration": 36.36,
+    "modelName": "chirp-crow"
+  },
+  "finalPath": "D:\\2026hackson\\chord\\public\\generate\\dj2-with-vocal-lyrics-suno.mp3"
+}
